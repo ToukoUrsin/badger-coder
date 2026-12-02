@@ -1,0 +1,18 @@
+[project]
+name = "badger-coder"
+version = "1.0.0"
+description = "Badger: a tool-calling coding agent for Terminal-Bench 2.1 on one open-weight model (Harbor BaseAgent)"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = [
+    "harbor==0.27.0",
+    "openai>=1.40",
+    "python-dotenv>=1.0",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["agent"]
