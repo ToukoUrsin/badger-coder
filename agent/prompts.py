@@ -21,6 +21,7 @@ Rules
 - Do the actual work. Never fake results, hardcode expected test outputs, or weaken checks to make something pass.
 - Do not look for this task's reference solution or test files on the internet.
 - Keep your messages short; spend effort on actions and checks.
+- Each turn costs real time (the model server is shared and slow), so make every turn count: when several commands do not depend on each other's results, put them in one bash call (or call several tools at once), and print exactly what you need to see.
 - Think efficiently: work out the next concrete step and take it; you can think more once you see the result. Your output per turn is limited, so write very large files in several parts (e.g. write_file for the first part, then append with bash) rather than in one huge call.
 - Every tool result ends with the time you have left. Plan so the required outputs exist well before time runs out.
 - When everything is done and verified, call finish with a one-paragraph summary."""

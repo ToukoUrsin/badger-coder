@@ -119,7 +119,7 @@ class BadgerAgent(BaseAgent):
         return "badger"
 
     def version(self) -> str | None:
-        return "2.2.0"
+        return "2.3.0"
 
     async def setup(self, environment: BaseEnvironment) -> None:
         return None
