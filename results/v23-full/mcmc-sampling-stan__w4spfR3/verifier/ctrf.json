@@ -1,0 +1,83 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.3.4"
+        },
+        "summary": {
+            "tests": 6,
+            "passed": 3,
+            "failed": 3,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796213214.1215682,
+            "stop": 1796213217.8945434
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_rstan_package_installed",
+                "status": "passed",
+                "duration": 3.629728384083137,
+                "start": 1796213214.2228055,
+                "stop": 1796213217.853111,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_hierarchical_model_implemented",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0010363359469920397,
+                "start": 1796213217.8535218,
+                "stop": 1796213217.884577,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_hierarchical_model_implemented():\n        \"\"\"Test that hierarchical Bayesian model structure is implemented\"\"\"\n        stan_model_path = \"/app/hierarchical_model.stan\"\n>       assert os.path.exists(stan_model_path), (\n            f\"Stan model file not found at {stan_model_path}\"\n        )\nE       AssertionError: Stan model file not found at /app/hierarchical_model.stan\nE       assert False\nE        +  where False = <function exists at 0x776335243240>('/app/hierarchical_model.stan')\nE        +    where <function exists at 0x776335243240> = <module 'posixpath' (frozen)>.exists\nE        +      where <module 'posixpath' (frozen)> = os.path\n\ntest_outputs.py:32: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_r_script_created_and_used_rstan",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0006915491539984941,
+                "start": 1796213217.8849027,
+                "stop": 1796213217.8885086,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_r_script_created_and_used_rstan():\n        \"\"\"Test that R script 'analysis.R' was created and uses RStan\"\"\"\n        r_script_path = \"/app/analysis.R\"\n>       assert os.path.exists(r_script_path), (\n            f\"R analysis script not found at {r_script_path}\"\n        )\nE       AssertionError: R analysis script not found at /app/analysis.R\nE       assert False\nE        +  where False = <function exists at 0x776335243240>('/app/analysis.R')\nE        +    where <function exists at 0x776335243240> = <module 'posixpath' (frozen)>.exists\nE        +      where <module 'posixpath' (frozen)> = os.path\n\ntest_outputs.py:60: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_posterior_alpha_estimation",
+                "status": "passed",
+                "duration": 0.0015013589290902019,
+                "start": 1796213217.8887365,
+                "stop": 1796213217.8903613,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_posterior_beta_estimation",
+                "status": "passed",
+                "duration": 0.000446068006567657,
+                "start": 1796213217.8905115,
+                "stop": 1796213217.8911042,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_stan_model_sampling",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0004885469097644091,
+                "start": 1796213217.891251,
+                "stop": 1796213217.894357,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_stan_model_sampling():\n        \"\"\"Test that MCMC sampling runs successfully.\"\"\"\n        # Run analysis.R and capture all output to check\n        # if the stan model sampling runs successfully\n        r_script_path = \"/app/analysis.R\"\n        if not os.path.exists(r_script_path):\n>           assert False, f\"R analysis script not found at {r_script_path}\"\nE           AssertionError: R analysis script not found at /app/analysis.R\nE           assert False\n\ntest_outputs.py:147: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

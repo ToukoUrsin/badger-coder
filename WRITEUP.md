@@ -17,7 +17,7 @@
 
 ## 1. Summary
 
-Badger is a ~450-line Harbor agent for Terminal-Bench 2.1. It runs one open-weight model, NVIDIA Nemotron 3.5 Super (120B total, 12B active) in its published NVFP4 checkpoint, through NVIDIA's free API catalog endpoint. One system prompt, one loop, no per-task branches.
+Badger is a small Harbor agent for Terminal-Bench 2.1 (about 700 lines; the loop in `agent/agent.py` is 431). It runs one open-weight model, NVIDIA Nemotron 3.5 Super (120B total, 12B active) in its published NVFP4 checkpoint, through NVIDIA's free API catalog endpoint. One system prompt, one loop, no per-task branches.
 
 On the full 89-task run (one attempt each, task time limits as written, no multiplier) it solved **40 of 89: tb_score 0.44944**. It used 38.5M tokens (about 432k per task), so the token penalty is 0.00004 and the **leaderboard score is 0.44939**.
 
@@ -25,7 +25,7 @@ The two ideas that mattered most:
 1. **Fix the plumbing before the prompt.** The first full run lost tasks to a wrong time budget, reasoning that ran out of output room and dropped connections. None of that is model skill.
 2. **Pace beats parallelism on a shared endpoint.** The free key was throttled to about 5 successful requests per minute for most of the run. With 8 or 4 agents sharing it, each agent got about one call a minute and most tasks ran out of time half done (10 of the first 37 tasks solved). With 2 agents, each got about 1.5 calls a minute and 30 of the last 52 tasks were solved. These are different tasks, so this is not a controlled comparison, but the trajectories show the same thing: time ran out between turns, not inside them.
 
-Built by Touko Ursin with AI agents (Claude): the agents wrote the code, ran every benchmark job and drafted this report. Every number here comes from the job folder and `scripts/numbers.py`; `results/numbers.json` in the repo has the per-task rows.
+Built by Touko Ursin with AI agents (Claude): the agents wrote the code, ran every benchmark job and drafted this report. Every number here is recomputable from the repo: `results/v23-full/` holds Harbor's `result.json` and test report for each of the 89 trials, `scripts/numbers.py` gives the card and `scripts/stats.py` the other statistics. Full trajectories and console logs are in the release tarball (https://github.com/ToukoUrsin/badger-coder/releases/tag/v1.0-submission).
 
 ## 2. Architecture
 
@@ -40,9 +40,9 @@ Harbor runs it with `harbor run -d terminal-bench/terminal-bench-2-1 --agent-imp
 7. **Compaction.** Above 100k prompt tokens, old tool outputs are cut to their first lines.
 8. **Endpoint errors change the input instead of repeating it.** 400: compact and drop images. 422 (the provider's content screen): drop images, then withhold the newest output and tell the model. 429: short retries behind one adaptive request limiter shared by all agents in the process, which backs off on 429, recovers on success and never waits past the task deadline.
 
-Sampling follows the model card: temperature 1.0, top_p 0.95, thinking on.
+Sampling follows the model card for text: temperature 1.0, top_p 0.95, thinking on, for every turn (the card suggests 0.6 for image turns; Badger does not switch).
 
-**Why this model.** Nemotron 3.5 Super is hybrid: 88 layers, of which 40 are Mamba-2, 40 mixture-of-experts and only 8 attention (2 KV heads each). The NVFP4 checkpoint is 75.0 GB and the 16k-token KV cache is about 0.1 GB, so reported VRAM is 75.0 + 0.1 + 2.0 headroom = **77.1 GB** (limit 96 GB). The starter's `estimate_vram.py` crashed on this config (the language-model config is nested under `llm_config`); the repo's copy counts the attention layers instead. NVIDIA's model card reports 62.78 on Terminal-Bench 2.1 with its own harness and 48–62 across six public harnesses, the strongest open model I found that fits the budget at 4-bit or more and has a free endpoint that names the checkpoint. The catalog page names "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4" and "Precision NVFP4".
+**Why this model.** Nemotron 3.5 Super is hybrid: 88 layers, of which 40 are Mamba-2, 40 mixture-of-experts and only 8 attention (2 KV heads each). The NVFP4 checkpoint is 75.0 GB and the 16k-token KV cache is about 0.1 GB, so reported VRAM is 75.0 + 0.1 + 2.0 headroom = **77.1 GB** (limit 96 GB). The starter formula taken literally, treating all 88 layers as KV layers, gives 78.5 GB; either way it is under 96. The starter's `estimate_vram.py` crashed on this config (the language-model config is nested under `llm_config`); the repo's copy counts the attention layers instead. NVIDIA's model card reports 62.78 on Terminal-Bench 2.1 with its own harness and 48–62 across six public harnesses, the strongest open model I found that fits the budget at 4-bit or more and has a free endpoint that names the checkpoint. The catalog page names "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4" and "Precision NVFP4". The weights are public and ungated on Hugging Face (licence OpenMDW-1.1). This follows the Kaggle Evaluation and Rules tabs (open weights, 96 GB, Terminal-Bench 2.1); the challenge repo's README with an approved 7–37 GB list is older and still describes Terminal-Bench 2.0.
 
 ## 3. What we tried
 
@@ -57,7 +57,7 @@ Sampling follows the model card: temperature 1.0, top_p 0.95, thinking on.
 
 **v2.1–v2.3: living within the endpoint.** The 422 and 429 handling and the shared limiter above came from this step. The main finding was outside the code: after the v2 burst the key never returned to its earlier rate. Idle probes showed a burst of about 8 requests and then about 5–6 successful requests per minute, flat for hours. Two attempted runs at 14 and 6 agents starved; I stopped them rather than report a number that measured the queue. v2.3 asks the model to put independent commands into one call, since every turn costs about 40 s of queueing.
 
-**The scored run (job v23-full).** It started at 4 agents, went to 8 (too many: 0.6 calls per minute per agent), back to 4, and after a stop it finished the last 52 tasks at 2 agents. Harbor deletes interrupted trials on resume and runs them again from scratch, so every task has exactly one scored attempt. The first 9 trials ran with agent 2.3.0; the rest with 2.3.1, which only changes the limiter's backoff (2.3.0 settled at 4 requests per minute while the key allowed about 9).
+**The scored run (job v23-full).** It started at 4 agents, went to 8 (too many: 0.6 calls per minute per agent), back to 4, and after a stop it finished the last 52 tasks at 2 agents. Each stop cut off the trials in flight; Harbor deletes those on resume and runs them again from scratch. The logs show 119 agent starts for 89 scored trials, so 30 trials were restarted this way. The stops were made for pacing or on a 100-minute clock, never after looking at a trial, and every task has exactly one scored attempt. The first 9 trials ran with agent 2.3.0; the rest with 2.3.1, which only changes the limiter's backoff (2.3.0 settled at 4 requests per minute while the key allowed about 9).
 
 ## 4. Results
 
@@ -74,6 +74,8 @@ Sampling follows the model card: temperature 1.0, top_p 0.95, thinking on.
 Solved: adaptive-rejection-sampler, bn-fit-modify, build-pmars, build-pov-ray, code-from-image, configure-git-webserver, constraints-scheduling, count-dataset-tokens, crack-7z-hash, custom-memory-heap-crash, db-wal-recovery, distribution-search, extract-elf, feal-differential-cryptanalysis, feal-linear-cryptanalysis, financial-document-processor, fix-code-vulnerability, fix-git, fix-ocaml-gc, git-leak-recovery, git-multibranch, headless-terminal, hf-model-inference, kv-store-grpc, log-summary-date-ranges, modernize-scientific-stack, multi-source-data-merger, nginx-request-logging, overfull-hbox, polyglot-c-py, portfolio-optimization, prove-plus-comm, pypi-server, regex-log, reshard-c4-data, rstan-to-pystan, sparql-university, sqlite-db-truncate, vulnerable-secret, winning-avg-corewars.
 
 Patterns: Badger does well on build, configuration and data-recovery tasks with a clear check (build-pov-ray, configure-git-webserver, db-wal-recovery, pypi-server, nginx-request-logging, sqlite-db-truncate) and on some long scientific ones when it had time (reshard-c4-data, rstan-to-pystan, feal-differential-cryptanalysis, fix-ocaml-gc). It fails most on tasks that need many iterations inside a 15-minute limit (compilers, emulators, ML training) and on tasks whose hidden tests check an edge case it did not think to test.
+
+This is below every public harness NVIDIA reports for the same checkpoint (48.3 to 61.8, and 62.78 with its own). I think the queue explains much of the gap, since most failures ran out of time, but I have not shown that: there is no run of another harness at the same pace.
 
 Token use is small next to the penalty scale (100M tokens per task for the full 0.01), so the penalty decided nothing here; time and request rate were the binding budget.
 
@@ -96,6 +98,8 @@ Built: the agent loop, native tool set, time awareness, finish gate, reasoning c
 - The run was rate-limited, not compute-limited: about 5 successful requests per minute on a free key, with concurrency changed mid-run (8, 4, then 2 agents). The score measures the agent under that queue; with a dedicated server at the same checkpoint I expect more tasks to finish in time. I have not measured that.
 - The endpoint is NVIDIA's hosted service. It names the checkpoint and precision, but I cannot show the GPU it runs on; the reported VRAM is for the checkpoint as published.
 - mean_wallclock_per_task includes queueing at the endpoint.
+- total_tokens is Harbor's server-reported usage, except calls cut by the 7-minute cap, where the server sends none; those are estimated at 3.5 characters per token.
+- One sample at temperature 1.0; no variance estimate.
 - The scored run set `AGENT_MAX_BUDGET_SEC=6000`, so the agent stops itself at 100 minutes. Harbor still applied each task's own limit; only two tasks have longer limits: sam-cell-seg (120 min, failed at the 100-minute self-stop) and build-pov-ray (200 min, solved in 61 min).
 - The repo tag adds documentation and results after the run; the agent code is unchanged since commit ddbe3b8 (2.3.1).
 

@@ -1,0 +1,74 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 5,
+            "passed": 2,
+            "failed": 3,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796211394.713711,
+            "stop": 1796211394.8402638
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_git_repo_init",
+                "status": "passed",
+                "duration": 0.0006369259208440781,
+                "start": 1796211394.7970948,
+                "stop": 1796211394.7980127,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_both_bundles_fetched",
+                "status": "passed",
+                "duration": 0.005021415068767965,
+                "start": 1796211394.7981906,
+                "stop": 1796211394.8033724,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_algo_py_exists",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0007075581233948469,
+                "start": 1796211394.803546,
+                "stop": 1796211394.8322167,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_algo_py_exists():\n        \"\"\"Test that algo.py file exists in /app\"\"\"\n        algo_path = Path(\"/app/repo/algo.py\")\n>       assert algo_path.exists(), \"algo.py file does not exist in /app/repo\"\nE       AssertionError: algo.py file does not exist in /app/repo\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/app/repo/algo.py').exists\n\n/tests/test_outputs.py:37: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_algo_py_has_map_function",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0006689049769192934,
+                "start": 1796211394.832456,
+                "stop": 1796211394.8365514,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_algo_py_has_map_function():\n        \"\"\"Test that algo.py contains a map function\"\"\"\n        algo_path = Path(\"/app/repo/algo.py\")\n        spec = importlib.util.spec_from_file_location(\"algo\", algo_path)\n        algo_module = importlib.util.module_from_spec(spec)\n        sys.modules[\"algo\"] = algo_module\n>       spec.loader.exec_module(algo_module)\n\n/tests/test_outputs.py:46: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n<frozen importlib._bootstrap_external>:1023: in exec_module\n    ???\n<frozen importlib._bootstrap_external>:1160: in get_code\n    ???\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <_frozen_importlib_external.SourceFileLoader object at 0x7d8f43dcbf50>\npath = '/app/repo/algo.py'\n\n>   ???\nE   FileNotFoundError: [Errno 2] No such file or directory: '/app/repo/algo.py'\n\n<frozen importlib._bootstrap_external>:1218: FileNotFoundError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "test_outputs.py::test_algo_map_function_with_test_input",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0004608150338754058,
+                "start": 1796211394.8367958,
+                "stop": 1796211394.8400917,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_algo_map_function_with_test_input():\n        \"\"\"Test that the map function works correctly with examples.json\"\"\"\n        algo_path = Path(\"/app/repo/algo.py\")\n        test_path = Path(\"/tests/test.json\")\n    \n        # Import algo module\n        spec = importlib.util.spec_from_file_location(\"algo\", algo_path)\n        algo_module = importlib.util.module_from_spec(spec)\n        sys.modules[\"algo\"] = algo_module\n>       spec.loader.exec_module(algo_module)\n\n/tests/test_outputs.py:61: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n<frozen importlib._bootstrap_external>:1023: in exec_module\n    ???\n<frozen importlib._bootstrap_external>:1160: in get_code\n    ???\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <_frozen_importlib_external.SourceFileLoader object at 0x7d8f43dcba10>\npath = '/app/repo/algo.py'\n\n>   ???\nE   FileNotFoundError: [Errno 2] No such file or directory: '/app/repo/algo.py'\n\n<frozen importlib._bootstrap_external>:1218: FileNotFoundError",
+                "message": "The test failed in the call phase"
+            }
+        ]
+    }
+}

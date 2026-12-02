@@ -1,0 +1,77 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 6,
+            "passed": 5,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796208290.769195,
+            "stop": 1796208291.175234
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_directory_structure",
+                "status": "passed",
+                "duration": 0.0005919900722801685,
+                "start": 1796208290.8987694,
+                "stop": 1796208290.8996198,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_key_file",
+                "status": "passed",
+                "duration": 0.007783599081449211,
+                "start": 1796208290.8998506,
+                "stop": 1796208290.9078507,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_certificate_file",
+                "status": "passed",
+                "duration": 0.08053447806742042,
+                "start": 1796208290.9080806,
+                "stop": 1796208290.9889355,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_combined_pem_file",
+                "status": "passed",
+                "duration": 0.03834493504837155,
+                "start": 1796208290.98921,
+                "stop": 1796208291.0279033,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_verification_file",
+                "status": "passed",
+                "duration": 0.0008650958770886064,
+                "start": 1796208291.0282106,
+                "stop": 1796208291.0292268,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_python_verification_script",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.11807124898768961,
+                "start": 1796208291.0294123,
+                "stop": 1796208291.1750064,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_python_verification_script():\n        \"\"\"Test that the Python verification script exists and works correctly.\"\"\"\n        script_path = \"/app/check_cert.py\"\n        assert os.path.exists(script_path), \"Python verification script does not exist\"\n    \n        process = subprocess.run([\"python\", script_path], capture_output=True, text=True)\n    \n        assert process.returncode == 0, (\n            f\"Verification script failed with error: {process.stderr}\"\n        )\n        assert \"Certificate verification successful\" in process.stdout, (\n            \"Verification script did not output success message\"\n        )\n>       assert \"dev-internal.company.local\" in process.stdout, (\n            \"Verification script does not display Common Name\"\n        )\nE       AssertionError: Verification script does not display Common Name\nE       assert 'dev-internal.company.local' in 'Certificate file: /app/ssl/server.crt\\nCommon Name: None\\nExpiration Date: 2027-12-02\\nCertificate verification successful\\n'\nE        +  where 'Certificate file: /app/ssl/server.crt\\nCommon Name: None\\nExpiration Date: 2027-12-02\\nCertificate verification successful\\n' = CompletedProcess(args=['python', '/app/check_cert.py'], returncode=0, stdout='Certificate file: /app/ssl/server.crt\\nCommon Name: None\\nExpiration Date: 2027-12-02\\nCertificate verification successful\\n', stderr='').stdout\n\n/tests/test_outputs.py:152: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

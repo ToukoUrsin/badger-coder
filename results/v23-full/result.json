@@ -1,0 +1,133 @@
+{
+    "schema_version": 1,
+    "id": "5f369f98-2d09-45a6-a4d2-07847b59cb80",
+    "started_at": "2026-12-02T09:59:06.497054",
+    "updated_at": "2026-12-02T20:50:15.324600",
+    "finished_at": "2026-12-02T20:50:15.324600",
+    "n_total_trials": 89,
+    "stats": {
+        "n_completed_trials": 89,
+        "n_errored_trials": 1,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "badger__nvidia/nemotron-3.5-super-vl-120b-a12b__terminal-bench/terminal-bench-2-1": {
+                "n_trials": 88,
+                "n_errors": 1,
+                "metrics": [
+                    {
+                        "mean": 0.45454545454545453
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "1.0": [
+                            "financial-document-processor__U9bkrxz",
+                            "prove-plus-comm__SpNqAQC",
+                            "adaptive-rejection-sampler__Bo7mNA8",
+                            "configure-git-webserver__LdWpbc6",
+                            "rstan-to-pystan__8GQtpFD",
+                            "regex-log__rwuSntr",
+                            "feal-linear-cryptanalysis__kEVKKgm",
+                            "reshard-c4-data__yMpobKZ",
+                            "log-summary-date-ranges__WURbEoP",
+                            "build-pov-ray__aByqgai",
+                            "polyglot-c-py__SA5ozNq",
+                            "kv-store-grpc__EDhGaQA",
+                            "sqlite-db-truncate__jxmQkis",
+                            "overfull-hbox__SnuKpBi",
+                            "hf-model-inference__E9DbBE3",
+                            "nginx-request-logging__xyiWF9o",
+                            "sparql-university__KqrVLst",
+                            "extract-elf__KMsCThf",
+                            "multi-source-data-merger__kP8nG9Y",
+                            "git-multibranch__G8RWK6M",
+                            "feal-differential-cryptanalysis__FfPBePZ",
+                            "vulnerable-secret__J8Xbyx2",
+                            "crack-7z-hash__yiWTkgH",
+                            "fix-ocaml-gc__6Lqnoys",
+                            "count-dataset-tokens__vLxCnxE",
+                            "pypi-server__BPdts8a",
+                            "db-wal-recovery__gMEmtSi",
+                            "custom-memory-heap-crash__xVqFzgQ",
+                            "code-from-image__iAWRNVM",
+                            "fix-git__AUhiWpA",
+                            "winning-avg-corewars__EFxmqJi",
+                            "modernize-scientific-stack__xTwTneo",
+                            "git-leak-recovery__xs5EunV",
+                            "distribution-search__UeVKxCg",
+                            "build-pmars__vEoQyEM",
+                            "headless-terminal__kmjXSCD",
+                            "bn-fit-modify__fj3ZoFG",
+                            "constraints-scheduling__itqvpMA",
+                            "fix-code-vulnerability__joDfqgY",
+                            "portfolio-optimization__KWDXmtv"
+                        ],
+                        "0.0": [
+                            "qemu-alpine-ssh__mV7osqP",
+                            "video-processing__XaXdQXR",
+                            "raman-fitting__RZqHJR2",
+                            "merge-diff-arc-agi-task__uiPKThR",
+                            "extract-moves-from-video__EqRSS39",
+                            "torch-tensor-parallelism__K64r2q5",
+                            "mteb-leaderboard__AoD7FDM",
+                            "circuit-fibsqrt__LQf3Lt5",
+                            "schemelike-metacircular-eval__qwByME9",
+                            "query-optimize__y896kCh",
+                            "qemu-startup__KL6D2ef",
+                            "regex-chess__wkztHs6",
+                            "polyglot-rust-c__rzTe4JH",
+                            "filter-js-from-html__of9UJwt",
+                            "llm-inference-batching-scheduler__YszbfB2",
+                            "compile-compcert__idL4szf",
+                            "password-recovery__854q23N",
+                            "dna-insert__UjemnM3",
+                            "path-tracing-reverse__LrnDGXC",
+                            "sam-cell-seg__zS7vsLX",
+                            "gcode-to-text__ikktUFE",
+                            "dna-assembly__eSSTRo5",
+                            "build-cython-ext__drdUUpL",
+                            "caffe-cifar-10__3hMD3Vo",
+                            "model-extraction-relu-logits__YUWptat",
+                            "mteb-retrieve__acegRyX",
+                            "pytorch-model-recovery__JoxCUvi",
+                            "sanitize-git-repo__Ha2nETd",
+                            "path-tracing__wixJDRi",
+                            "write-compressor__q5KBiLC",
+                            "cancel-async-tasks__jqgbGt2",
+                            "sqlite-with-gcov__Sz7gA5N",
+                            "largest-eigenval__mwCiTGL",
+                            "make-mips-interpreter__Ye4fJZy",
+                            "train-fasttext__8Joaqkj",
+                            "cobol-modernization__YVZAMiF",
+                            "pytorch-model-cli__vAzCmYo",
+                            "break-filter-js-from-html__vrYEDhv",
+                            "openssl-selfsigned-cert__qEArLiS",
+                            "make-doom-for-mips__8fF6LqW",
+                            "chess-best-move__HcG7cTE",
+                            "large-scale-text-editing__JRSzRMy",
+                            "mcmc-sampling-stan__w4spfR3",
+                            "gpt2-codegolf__55owQmL",
+                            "install-windows-3.11__ewK3Bg5",
+                            "protein-assembly__US6xEZh",
+                            "mailman__aLY4eAR",
+                            "tune-mjcf__URxyHxj"
+                        ]
+                    }
+                },
+                "exception_stats": {
+                    "VerifierTimeoutError": [
+                        "torch-pipeline-parallelism__PrCMcEB"
+                    ]
+                }
+            }
+        },
+        "n_input_tokens": 35752704,
+        "n_cache_tokens": null,
+        "n_output_tokens": 2740032,
+        "cost_usd": null
+    }
+}
