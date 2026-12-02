@@ -1,0 +1,79 @@
+# badger-coder
+
+A terminal agent for [Terminal-Bench 2.1](https://www.tbench.ai/), written for the Kaggle community competition
+[Badger Code / OpenAgent-Coding](https://www.kaggle.com/competitions/OpenAgent-Coding). It runs on one open-weight model,
+**NVIDIA Nemotron 3.5 Super VL 120B-A12B in NVFP4**, through [Harbor](https://www.harborframework.com/).
+
+Built by Touko Ursin with AI agents (Claude): the agents wrote the code, ran the benchmark and wrote the report.
+
+## Result
+
+| field | value |
+|---|---|
+| code_url | https://github.com/ToukoUrsin/badger-coder (private until a full run exists) |
+| scaffold | own Harbor BaseAgent (badger 2.3.1), native tool calling |
+| model | nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4 |
+| quantization | NVFP4 (4-bit floating point weights) |
+| reported_vram | 77.1 GB |
+| tb_score | pending: the scored run (jobs/v23-full) has 37 of 89 tasks done, 10 solved |
+| total_tokens | pending |
+| leaderboard_score | pending |
+| gpu | hosted: NVIDIA API catalog endpoint nvidia/nemotron-3.5-super-vl-120b-a12b (NVIDIA's hardware) |
+| mean_wallclock_per_task | pending |
+
+Status 2026-12-02: the scored run is incomplete (37 of 89 tasks). See "Notes on the numbers".
+
+## Run it
+
+```bash
+uv venv --python 3.12 && uv pip install -e .
+export NVIDIA_API_KEY=...            # free key from build.nvidia.com
+.venv/bin/harbor run -d terminal-bench/terminal-bench-2-1 \
+  --agent-import-path agent.agent:BadgerAgent \
+  -m nvidia/nemotron-3.5-super-vl-120b-a12b -n 8
+python scripts/numbers.py jobs/<job-id>   # tb_score, total_tokens, leaderboard_score, mean wallclock
+```
+
+Settings (environment variables): `LLM_BASE_URL` (default `https://integrate.api.nvidia.com/v1`), `LLM_MODEL`,
+`LLM_API_KEY` (falls back to `NVIDIA_API_KEY`), `LLM_RPM` (client-side request cap per process),
+`AGENT_MAX_BUDGET_SEC` (optional cap on the agent's own time budget; it can only make the agent stop earlier than the task limit).
+Any OpenAI-compatible server that serves the same checkpoint (for example vLLM with
+`nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4`) works through `LLM_BASE_URL` and `LLM_MODEL`.
+
+## Model and memory budget
+
+- Model: `nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4` (open weights, NVIDIA Open Model licence family; NVFP4 = 4-bit floating point weights).
+- Served by: NVIDIA API catalog, model id `nvidia/nemotron-3.5-super-vl-120b-a12b`; its model page lists the NVFP4 checkpoint and "Precision NVFP4".
+- Reported VRAM (`python estimate_vram.py nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4`):
+  75.0 GB weights + 0.1 GB KV cache at 16k tokens (only 8 of the 88 layers are attention layers; the rest are Mamba-2 and MoE layers)
+  + 2.0 GB headroom = **77.1 GB** (limit 96 GB). The Mamba state at batch 1 is about 0.2 GB and fits inside the headroom.
+  The starter's estimator could not read this hybrid config; `estimate_vram.py` here is the starter's script with that fixed.
+
+## How the agent works
+
+`agent/agent.py` is one loop for every task (no per-task branches):
+
+1. Probe the container (working directory, files, OS, available tools) and show it with the task and the task's own time limit.
+2. Native tool calling with four tools: `bash` (per-call timeout, working directory kept between calls), `write_file` (base64, chunked, so any content is safe),
+   `view_image` (the model is a vision-language model) and `finish`.
+3. Every tool result ends with the time left; a warning comes at 75% of the budget.
+4. Finish gate: the first `finish` is answered with a request to re-check every requirement with commands; the second one ends the run.
+5. Reasoning that hits the output limit is kept (its tail) and the next turn runs at the model's medium reasoning effort, so a long think is not wasted.
+6. Context compaction once the prompt passes 100k tokens: old tool outputs are cut first.
+7. Endpoint refusals are handled instead of retried blindly: 400 → compact and drop images, 422 (the provider's input screen) → drop images, then withhold the newest output, 429 → quick retries.
+
+`agent/llm.py` streams each call (long generations stay alive and a turn can be capped at 7 minutes) and keeps a client-side request limiter.
+
+## Notes on the numbers
+
+- `total_tokens` is Harbor's `n_input_tokens + n_output_tokens` summed over the 89 trials. When a streamed call was cut by the per-call cap the server sends no usage; those calls are counted with an estimate of 3.5 characters per token.
+- The free NVIDIA endpoint limited this key to about 5 successful requests per minute from 07:50 UTC on 2026-12-02 (after a 29-agent burst), so a full run at a pace that does not starve the agents takes about 8 hours. The scored job ran at 8 and then 4 agents. Trials that a job restart interrupted were deleted by Harbor and run again from scratch; each task has exactly one scored attempt.
+
+## Credits
+
+- Started from the MIT-licensed starter in [qualiaMachine/MLM26_EfficientCoder](https://github.com/qualiaMachine/MLM26_EfficientCoder) (`estimate_vram.py` and the `numbers` definitions come from there).
+- Terminal-Bench 2.1 and Harbor by their authors; the model by NVIDIA.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).
