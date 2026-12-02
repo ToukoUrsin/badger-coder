@@ -30,25 +30,39 @@ _PREFIXES = ("openai/", "hosted_vllm/", "nvidia_nim/", "ollama/")
 
 
 class _RateLimiter:
-    """Sliding-window limiter shared by every agent instance in this process."""
+    """Sliding-window limiter shared by every agent instance in this process.
+
+    Adaptive: a 429 lowers the allowed rate for everyone (x0.7, floor 4/min) and success raises it
+    slowly back to the configured cap, so many agents back off together instead of hammering a
+    busy endpoint.
+    """
 
     def __init__(self, rpm: int):
-        self.rpm = rpm
+        self.cap = float(rpm)
+        self.rpm = float(rpm)
         self.calls: deque[float] = deque()
         self.lock = asyncio.Lock()
 
-    async def wait(self) -> None:
-        if self.rpm <= 0:
+    def throttled(self) -> None:
+        self.rpm = max(4.0, self.rpm * 0.7)
+
+    def succeeded(self) -> None:
+        self.rpm = min(self.cap, self.rpm + 0.5)
+
+    async def wait(self, deadline: float | None = None) -> None:
+        if self.cap <= 0:
             return
         while True:
             async with self.lock:
                 now = time.monotonic()
                 while self.calls and now - self.calls[0] > 60:
                     self.calls.popleft()
-                if len(self.calls) < self.rpm:
+                if len(self.calls) < int(self.rpm) or (deadline is not None and now > deadline):
                     self.calls.append(now)
                     return
                 sleep_for = 60 - (now - self.calls[0]) + 0.05
+                if deadline is not None:
+                    sleep_for = max(0.05, min(sleep_for, deadline - now))
             await asyncio.sleep(sleep_for)
 
 
@@ -104,12 +118,16 @@ class LLMClient:
         if medium_effort:
             kwargs["medium_effort"] = True
         while True:
-            await _limiter().wait()
+            await _limiter().wait(deadline)
             try:
-                return await self._stream(messages, tools, kwargs, deadline)
+                result = await self._stream(messages, tools, kwargs, deadline)
+                _limiter().succeeded()
+                return result
             except Exception as e:  # noqa: BLE001
                 attempt += 1
                 status = getattr(e, "status_code", None)
+                if status == 429:
+                    _limiter().throttled()
                 msg = str(e)
                 # 422 = the provider's input screen rejected the request: retrying the same input
                 # cannot help, so let the caller change it.
