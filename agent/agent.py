@@ -129,6 +129,16 @@ class BadgerAgent(BaseAgent):
         env = os.environ.get("AGENT_TIME_BUDGET_SEC")
         if env:
             return float(env)
+        try:  # the Trial object that owns this agent knows the effective limit
+            import gc
+
+            for obj in gc.get_objects():
+                if type(obj).__name__ == "Trial" and getattr(obj, "agent", None) is self:
+                    t = getattr(obj, "_agent_timeout_sec", None)
+                    if t:
+                        return float(t)
+        except Exception:  # noqa: BLE001
+            pass
         try:
             cfg = json.loads((Path(self.logs_dir).parent / "config.json").read_text())
             agent_cfg = cfg.get("agent") or {}
