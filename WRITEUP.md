@@ -7,7 +7,7 @@
 | code_url | https://github.com/ToukoUrsin/badger-coder/tree/v1.0-submission |
 | scaffold | own Harbor BaseAgent (badger 2.3.1): one native tool-calling loop, finish gate, time awareness, context compaction |
 | model | nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4 |
-| quantization | NVFP4 (4-bit floating point weights, NVIDIA's published checkpoint) |
+| quantization | NVFP4 (NVIDIA's published mixed-precision checkpoint: 4-bit FP weights for most layers, 8-bit or BF16 for the rest; nothing below 4-bit) |
 | reported_vram | 77.1 GB |
 | tb_score | 0.44944 |
 | total_tokens | 38492736 |
@@ -57,7 +57,7 @@ Sampling follows the model card for text: temperature 1.0, top_p 0.95, thinking 
 
 **v2.1–v2.3: living within the endpoint.** The 422 and 429 handling and the shared limiter above came from this step. The main finding was outside the code: after the v2 burst the key never returned to its earlier rate. Idle probes showed a burst of about 8 requests and then about 5–6 successful requests per minute, flat for hours. Two attempted runs at 14 and 6 agents starved; I stopped them rather than report a number that measured the queue. v2.3 asks the model to put independent commands into one call, since every turn costs about 40 s of queueing.
 
-**The scored run (job v23-full).** It started at 4 agents, went to 8 (too many: 0.6 calls per minute per agent), back to 4, and after a stop it finished the last 52 tasks at 2 agents. Each stop cut off the trials in flight; Harbor deletes those on resume and runs them again from scratch. The logs show 119 agent starts for 89 scored trials, so 30 trials were restarted this way. The stops were made for pacing or on a 100-minute clock, never after looking at a trial, and every task has exactly one scored attempt. The first 9 trials ran with agent 2.3.0; the rest with 2.3.1, which only changes the limiter's backoff (2.3.0 settled at 4 requests per minute while the key allowed about 9).
+**The scored run (job v23-full).** It started at 4 agents, went to 8 (too many: 0.6 calls per minute per agent), back to 4, and after a stop it finished the last 52 tasks at 2 agents. Each stop cut off the trials in flight; Harbor deletes those on resume and runs them again from scratch. The logs show 119 agent starts for 89 scored trials, so 30 trials were restarted this way. The stops were made for pacing or on a 100-minute clock, never after looking at a trial, and every task has exactly one scored attempt. The first 11 trials ran with agent 2.3.0; the other 78 with 2.3.1, which only changes the limiter's backoff (2.3.0 settled at 4 requests per minute while the key allowed about 9).
 
 ## 4. Results
 
@@ -68,7 +68,7 @@ Sampling follows the model card for text: temperature 1.0, top_p 0.95, thinking 
 | total_tokens | 38,492,736 (about 432k per task) |
 | token penalty | 0.0000433 |
 | leaderboard_score | 0.44939 |
-| tasks that ran out of time | 29 of the 49 failures |
+| failures that ran out of time (ended within 30 s of the limit) | 30 of 49 |
 | failures that passed some tests | 29 of 49 (18 missed exactly one test) |
 
 Solved: adaptive-rejection-sampler, bn-fit-modify, build-pmars, build-pov-ray, code-from-image, configure-git-webserver, constraints-scheduling, count-dataset-tokens, crack-7z-hash, custom-memory-heap-crash, db-wal-recovery, distribution-search, extract-elf, feal-differential-cryptanalysis, feal-linear-cryptanalysis, financial-document-processor, fix-code-vulnerability, fix-git, fix-ocaml-gc, git-leak-recovery, git-multibranch, headless-terminal, hf-model-inference, kv-store-grpc, log-summary-date-ranges, modernize-scientific-stack, multi-source-data-merger, nginx-request-logging, overfull-hbox, polyglot-c-py, portfolio-optimization, prove-plus-comm, pypi-server, regex-log, reshard-c4-data, rstan-to-pystan, sparql-university, sqlite-db-truncate, vulnerable-secret, winning-avg-corewars.
@@ -99,8 +99,9 @@ Built: the agent loop, native tool set, time awareness, finish gate, reasoning c
 - The endpoint is NVIDIA's hosted service. It names the checkpoint and precision, but I cannot show the GPU it runs on; the reported VRAM is for the checkpoint as published.
 - mean_wallclock_per_task includes queueing at the endpoint.
 - total_tokens is Harbor's server-reported usage, except calls cut by the 7-minute cap, where the server sends none; those are estimated at 3.5 characters per token.
-- One sample at temperature 1.0; no variance estimate.
-- The scored run set `AGENT_MAX_BUDGET_SEC=6000`, so the agent stops itself at 100 minutes. Harbor still applied each task's own limit; only two tasks have longer limits: sam-cell-seg (120 min, failed at the 100-minute self-stop) and build-pov-ray (200 min, solved in 61 min).
+- One sample at temperature 1.0; no variance estimate, and no ablation of the individual mechanisms.
+- The system prompt tells the model the server is shared and slow and to batch commands; on a dedicated server that advice costs little but is no longer true.
+- The scored run set `AGENT_MAX_BUDGET_SEC=6000`, so the agent stops itself at 100 minutes. Harbor still applied each task's own limit; only two tasks have limits longer than 100 minutes: sam-cell-seg (120 min, failed at the 100-minute self-stop) and build-pov-ray (200 min, solved in 61 min).
 - The repo tag adds documentation and results after the run; the agent code is unchanged since commit ddbe3b8 (2.3.1).
 
 With another month: run the checkpoint on my own vLLM server to remove the queue, make the finish gate ask for adversarial checks, and spend leftover time on long tasks instead of stopping early.

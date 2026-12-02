@@ -3,7 +3,7 @@
     "id": "a4269a0c-24a3-4f2b-8333-b51e4c757be1",
     "task_name": "terminal-bench/sam-cell-seg",
     "trial_name": "sam-cell-seg__zS7vsLX",
-    "trial_uri": "file:///bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full/sam-cell-seg__zS7vsLX",
+    "trial_uri": "file://jobs/v23-full/sam-cell-seg__zS7vsLX",
     "task_id": {
         "org": "terminal-bench",
         "name": "sam-cell-seg",
@@ -24,7 +24,7 @@
             "source": "terminal-bench/terminal-bench-2-1"
         },
         "trial_name": "sam-cell-seg__zS7vsLX",
-        "trials_dir": "/bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full",
+        "trials_dir": "jobs/v23-full",
         "install_only": false,
         "timeout_multiplier": 1.0,
         "agent_timeout_multiplier": null,

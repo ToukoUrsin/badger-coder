@@ -3,7 +3,7 @@
     "id": "111c359a-c79b-4610-86ff-5630c864a5b9",
     "task_name": "terminal-bench/qemu-alpine-ssh",
     "trial_name": "qemu-alpine-ssh__mV7osqP",
-    "trial_uri": "file:///bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full/qemu-alpine-ssh__mV7osqP",
+    "trial_uri": "file://jobs/v23-full/qemu-alpine-ssh__mV7osqP",
     "task_id": {
         "org": "terminal-bench",
         "name": "qemu-alpine-ssh",
@@ -24,7 +24,7 @@
             "source": "terminal-bench/terminal-bench-2-1"
         },
         "trial_name": "qemu-alpine-ssh__mV7osqP",
-        "trials_dir": "/bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full",
+        "trials_dir": "jobs/v23-full",
         "install_only": false,
         "timeout_multiplier": 1.0,
         "agent_timeout_multiplier": null,

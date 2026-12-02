@@ -3,7 +3,7 @@
     "id": "9b00d76a-b8af-4a5d-927a-f82de91c6a8d",
     "task_name": "terminal-bench/fix-git",
     "trial_name": "fix-git__AUhiWpA",
-    "trial_uri": "file:///bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full/fix-git__AUhiWpA",
+    "trial_uri": "file://jobs/v23-full/fix-git__AUhiWpA",
     "task_id": {
         "org": "terminal-bench",
         "name": "fix-git",
@@ -24,7 +24,7 @@
             "source": "terminal-bench/terminal-bench-2-1"
         },
         "trial_name": "fix-git__AUhiWpA",
-        "trials_dir": "/bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full",
+        "trials_dir": "jobs/v23-full",
         "install_only": false,
         "timeout_multiplier": 1.0,
         "agent_timeout_multiplier": null,

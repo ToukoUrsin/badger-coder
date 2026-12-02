@@ -3,7 +3,7 @@
     "id": "fb60c5d5-0549-47a8-bb50-543b1a7fefc1",
     "task_name": "terminal-bench/adaptive-rejection-sampler",
     "trial_name": "adaptive-rejection-sampler__Bo7mNA8",
-    "trial_uri": "file:///bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full/adaptive-rejection-sampler__Bo7mNA8",
+    "trial_uri": "file://jobs/v23-full/adaptive-rejection-sampler__Bo7mNA8",
     "task_id": {
         "org": "terminal-bench",
         "name": "adaptive-rejection-sampler",
@@ -24,7 +24,7 @@
             "source": "terminal-bench/terminal-bench-2-1"
         },
         "trial_name": "adaptive-rejection-sampler__Bo7mNA8",
-        "trials_dir": "/bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full",
+        "trials_dir": "jobs/v23-full",
         "install_only": false,
         "timeout_multiplier": 1.0,
         "agent_timeout_multiplier": null,

@@ -3,7 +3,7 @@
     "id": "17d1664e-adaa-4474-95c6-a1250204b668",
     "task_name": "terminal-bench/fix-ocaml-gc",
     "trial_name": "fix-ocaml-gc__6Lqnoys",
-    "trial_uri": "file:///bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full/fix-ocaml-gc__6Lqnoys",
+    "trial_uri": "file://jobs/v23-full/fix-ocaml-gc__6Lqnoys",
     "task_id": {
         "org": "terminal-bench",
         "name": "fix-ocaml-gc",
@@ -24,7 +24,7 @@
             "source": "terminal-bench/terminal-bench-2-1"
         },
         "trial_name": "fix-ocaml-gc__6Lqnoys",
-        "trials_dir": "/bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full",
+        "trials_dir": "jobs/v23-full",
         "install_only": false,
         "timeout_multiplier": 1.0,
         "agent_timeout_multiplier": null,

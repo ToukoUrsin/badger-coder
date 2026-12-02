@@ -3,7 +3,7 @@
     "id": "4672d005-c5e3-453a-b15f-8e6d9e953feb",
     "task_name": "terminal-bench/extract-moves-from-video",
     "trial_name": "extract-moves-from-video__EqRSS39",
-    "trial_uri": "file:///bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full/extract-moves-from-video__EqRSS39",
+    "trial_uri": "file://jobs/v23-full/extract-moves-from-video__EqRSS39",
     "task_id": {
         "org": "terminal-bench",
         "name": "extract-moves-from-video",
@@ -24,7 +24,7 @@
             "source": "terminal-bench/terminal-bench-2-1"
         },
         "trial_name": "extract-moves-from-video__EqRSS39",
-        "trials_dir": "/bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full",
+        "trials_dir": "jobs/v23-full",
         "install_only": false,
         "timeout_multiplier": 1.0,
         "agent_timeout_multiplier": null,

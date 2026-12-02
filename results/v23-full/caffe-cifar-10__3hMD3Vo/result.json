@@ -3,7 +3,7 @@
     "id": "08284723-a9a4-4ff1-a12c-2318213a9bf2",
     "task_name": "terminal-bench/caffe-cifar-10",
     "trial_name": "caffe-cifar-10__3hMD3Vo",
-    "trial_uri": "file:///bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full/caffe-cifar-10__3hMD3Vo",
+    "trial_uri": "file://jobs/v23-full/caffe-cifar-10__3hMD3Vo",
     "task_id": {
         "org": "terminal-bench",
         "name": "caffe-cifar-10",
@@ -24,7 +24,7 @@
             "source": "terminal-bench/terminal-bench-2-1"
         },
         "trial_name": "caffe-cifar-10__3hMD3Vo",
-        "trials_dir": "/bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full",
+        "trials_dir": "jobs/v23-full",
         "install_only": false,
         "timeout_multiplier": 1.0,
         "agent_timeout_multiplier": null,

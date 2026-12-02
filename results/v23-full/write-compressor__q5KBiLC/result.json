@@ -3,7 +3,7 @@
     "id": "cec3f7ce-30f7-484d-bcc9-d42375ad39a6",
     "task_name": "terminal-bench/write-compressor",
     "trial_name": "write-compressor__q5KBiLC",
-    "trial_uri": "file:///bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full/write-compressor__q5KBiLC",
+    "trial_uri": "file://jobs/v23-full/write-compressor__q5KBiLC",
     "task_id": {
         "org": "terminal-bench",
         "name": "write-compressor",
@@ -24,7 +24,7 @@
             "source": "terminal-bench/terminal-bench-2-1"
         },
         "trial_name": "write-compressor__q5KBiLC",
-        "trials_dir": "/bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full",
+        "trials_dir": "jobs/v23-full",
         "install_only": false,
         "timeout_multiplier": 1.0,
         "agent_timeout_multiplier": null,

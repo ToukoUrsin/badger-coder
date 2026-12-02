@@ -3,7 +3,7 @@
     "id": "a7c9c1b9-12f9-461b-8762-7c5175c6d98f",
     "task_name": "terminal-bench/bn-fit-modify",
     "trial_name": "bn-fit-modify__fj3ZoFG",
-    "trial_uri": "file:///bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full/bn-fit-modify__fj3ZoFG",
+    "trial_uri": "file://jobs/v23-full/bn-fit-modify__fj3ZoFG",
     "task_id": {
         "org": "terminal-bench",
         "name": "bn-fit-modify",
@@ -24,7 +24,7 @@
             "source": "terminal-bench/terminal-bench-2-1"
         },
         "trial_name": "bn-fit-modify__fj3ZoFG",
-        "trials_dir": "/bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full",
+        "trials_dir": "jobs/v23-full",
         "install_only": false,
         "timeout_multiplier": 1.0,
         "agent_timeout_multiplier": null,

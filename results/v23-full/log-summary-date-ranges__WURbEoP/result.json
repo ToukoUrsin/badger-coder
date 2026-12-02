@@ -3,7 +3,7 @@
     "id": "a3ca7b1c-bf33-47a8-8872-2e678e8da7c1",
     "task_name": "terminal-bench/log-summary-date-ranges",
     "trial_name": "log-summary-date-ranges__WURbEoP",
-    "trial_uri": "file:///bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full/log-summary-date-ranges__WURbEoP",
+    "trial_uri": "file://jobs/v23-full/log-summary-date-ranges__WURbEoP",
     "task_id": {
         "org": "terminal-bench",
         "name": "log-summary-date-ranges",
@@ -24,7 +24,7 @@
             "source": "terminal-bench/terminal-bench-2-1"
         },
         "trial_name": "log-summary-date-ranges__WURbEoP",
-        "trials_dir": "/bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full",
+        "trials_dir": "jobs/v23-full",
         "install_only": false,
         "timeout_multiplier": 1.0,
         "agent_timeout_multiplier": null,

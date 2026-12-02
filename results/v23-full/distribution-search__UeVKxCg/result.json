@@ -3,7 +3,7 @@
     "id": "c51ae1cb-14a1-44a6-929c-1ef28dd2b074",
     "task_name": "terminal-bench/distribution-search",
     "trial_name": "distribution-search__UeVKxCg",
-    "trial_uri": "file:///bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full/distribution-search__UeVKxCg",
+    "trial_uri": "file://jobs/v23-full/distribution-search__UeVKxCg",
     "task_id": {
         "org": "terminal-bench",
         "name": "distribution-search",
@@ -24,7 +24,7 @@
             "source": "terminal-bench/terminal-bench-2-1"
         },
         "trial_name": "distribution-search__UeVKxCg",
-        "trials_dir": "/bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full",
+        "trials_dir": "jobs/v23-full",
         "install_only": false,
         "timeout_multiplier": 1.0,
         "agent_timeout_multiplier": null,

@@ -3,7 +3,7 @@
     "id": "11ef17f4-e86f-4746-97d6-45eb644e28d1",
     "task_name": "terminal-bench/mcmc-sampling-stan",
     "trial_name": "mcmc-sampling-stan__w4spfR3",
-    "trial_uri": "file:///bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full/mcmc-sampling-stan__w4spfR3",
+    "trial_uri": "file://jobs/v23-full/mcmc-sampling-stan__w4spfR3",
     "task_id": {
         "org": "terminal-bench",
         "name": "mcmc-sampling-stan",
@@ -24,7 +24,7 @@
             "source": "terminal-bench/terminal-bench-2-1"
         },
         "trial_name": "mcmc-sampling-stan__w4spfR3",
-        "trials_dir": "/bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full",
+        "trials_dir": "jobs/v23-full",
         "install_only": false,
         "timeout_multiplier": 1.0,
         "agent_timeout_multiplier": null,

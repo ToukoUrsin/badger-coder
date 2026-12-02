@@ -3,7 +3,7 @@
     "id": "21e69be1-cfc5-47a9-af5e-0b14bf52ff33",
     "task_name": "terminal-bench/video-processing",
     "trial_name": "video-processing__XaXdQXR",
-    "trial_uri": "file:///bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full/video-processing__XaXdQXR",
+    "trial_uri": "file://jobs/v23-full/video-processing__XaXdQXR",
     "task_id": {
         "org": "terminal-bench",
         "name": "video-processing",
@@ -24,7 +24,7 @@
             "source": "terminal-bench/terminal-bench-2-1"
         },
         "trial_name": "video-processing__XaXdQXR",
-        "trials_dir": "/bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full",
+        "trials_dir": "jobs/v23-full",
         "install_only": false,
         "timeout_multiplier": 1.0,
         "agent_timeout_multiplier": null,

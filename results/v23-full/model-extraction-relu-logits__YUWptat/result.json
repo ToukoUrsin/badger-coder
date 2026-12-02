@@ -3,7 +3,7 @@
     "id": "cf35f7ca-8f96-48c9-b582-578f11f3d05a",
     "task_name": "terminal-bench/model-extraction-relu-logits",
     "trial_name": "model-extraction-relu-logits__YUWptat",
-    "trial_uri": "file:///bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full/model-extraction-relu-logits__YUWptat",
+    "trial_uri": "file://jobs/v23-full/model-extraction-relu-logits__YUWptat",
     "task_id": {
         "org": "terminal-bench",
         "name": "model-extraction-relu-logits",
@@ -24,7 +24,7 @@
             "source": "terminal-bench/terminal-bench-2-1"
         },
         "trial_name": "model-extraction-relu-logits__YUWptat",
-        "trials_dir": "/bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full",
+        "trials_dir": "jobs/v23-full",
         "install_only": false,
         "timeout_multiplier": 1.0,
         "agent_timeout_multiplier": null,

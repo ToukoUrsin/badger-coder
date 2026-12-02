@@ -3,7 +3,7 @@
     "id": "3d58dff7-dfe0-479e-8edf-a406cbb3c948",
     "task_name": "terminal-bench/feal-linear-cryptanalysis",
     "trial_name": "feal-linear-cryptanalysis__kEVKKgm",
-    "trial_uri": "file:///bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full/feal-linear-cryptanalysis__kEVKKgm",
+    "trial_uri": "file://jobs/v23-full/feal-linear-cryptanalysis__kEVKKgm",
     "task_id": {
         "org": "terminal-bench",
         "name": "feal-linear-cryptanalysis",
@@ -24,7 +24,7 @@
             "source": "terminal-bench/terminal-bench-2-1"
         },
         "trial_name": "feal-linear-cryptanalysis__kEVKKgm",
-        "trials_dir": "/bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full",
+        "trials_dir": "jobs/v23-full",
         "install_only": false,
         "timeout_multiplier": 1.0,
         "agent_timeout_multiplier": null,

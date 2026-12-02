@@ -3,7 +3,7 @@
     "id": "2a05447b-9fc9-4a82-9003-f4950299eddd",
     "task_name": "terminal-bench/cancel-async-tasks",
     "trial_name": "cancel-async-tasks__jqgbGt2",
-    "trial_uri": "file:///bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full/cancel-async-tasks__jqgbGt2",
+    "trial_uri": "file://jobs/v23-full/cancel-async-tasks__jqgbGt2",
     "task_id": {
         "org": "terminal-bench",
         "name": "cancel-async-tasks",
@@ -24,7 +24,7 @@
             "source": "terminal-bench/terminal-bench-2-1"
         },
         "trial_name": "cancel-async-tasks__jqgbGt2",
-        "trials_dir": "/bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full",
+        "trials_dir": "jobs/v23-full",
         "install_only": false,
         "timeout_multiplier": 1.0,
         "agent_timeout_multiplier": null,

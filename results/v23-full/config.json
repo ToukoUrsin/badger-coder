@@ -1,7 +1,7 @@
 {
     "schema_version": 1,
     "job_name": "v23-full",
-    "jobs_dir": "/bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs",
+    "jobs_dir": "jobs",
     "n_attempts": 1,
     "install_only": false,
     "skip_credential_checks": false,

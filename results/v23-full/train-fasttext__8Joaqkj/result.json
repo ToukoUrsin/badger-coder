@@ -3,7 +3,7 @@
     "id": "58c88323-08cc-46e7-b8aa-3e1180e4ab4b",
     "task_name": "terminal-bench/train-fasttext",
     "trial_name": "train-fasttext__8Joaqkj",
-    "trial_uri": "file:///bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full/train-fasttext__8Joaqkj",
+    "trial_uri": "file://jobs/v23-full/train-fasttext__8Joaqkj",
     "task_id": {
         "org": "terminal-bench",
         "name": "train-fasttext",
@@ -24,7 +24,7 @@
             "source": "terminal-bench/terminal-bench-2-1"
         },
         "trial_name": "train-fasttext__8Joaqkj",
-        "trials_dir": "/bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full",
+        "trials_dir": "jobs/v23-full",
         "install_only": false,
         "timeout_multiplier": 1.0,
         "agent_timeout_multiplier": null,

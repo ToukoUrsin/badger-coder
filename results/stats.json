@@ -2,6 +2,11 @@
  "n_trials": 89,
  "n_solved": 40,
  "failures": 49,
+ "failures_out_of_time": 30,
+ "trials_by_agent_version": {
+  "2.3.0": 11,
+  "2.3.1": 78
+ },
  "failures_passing_some_tests": 29,
  "failures_missing_exactly_one_test": 18,
  "started_before_14UTC_at_4_to_8_agents": {

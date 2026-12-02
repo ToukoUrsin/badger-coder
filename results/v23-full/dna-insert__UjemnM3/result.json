@@ -3,7 +3,7 @@
     "id": "e2634127-35dd-4e28-8cb5-8dad3f863830",
     "task_name": "terminal-bench/dna-insert",
     "trial_name": "dna-insert__UjemnM3",
-    "trial_uri": "file:///bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full/dna-insert__UjemnM3",
+    "trial_uri": "file://jobs/v23-full/dna-insert__UjemnM3",
     "task_id": {
         "org": "terminal-bench",
         "name": "dna-insert",
@@ -24,7 +24,7 @@
             "source": "terminal-bench/terminal-bench-2-1"
         },
         "trial_name": "dna-insert__UjemnM3",
-        "trials_dir": "/bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full",
+        "trials_dir": "jobs/v23-full",
         "install_only": false,
         "timeout_multiplier": 1.0,
         "agent_timeout_multiplier": null,

@@ -3,7 +3,7 @@
     "id": "8f73c6bf-a203-4a28-bfd8-5fe66e7b317e",
     "task_name": "terminal-bench/reshard-c4-data",
     "trial_name": "reshard-c4-data__yMpobKZ",
-    "trial_uri": "file:///bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full/reshard-c4-data__yMpobKZ",
+    "trial_uri": "file://jobs/v23-full/reshard-c4-data__yMpobKZ",
     "task_id": {
         "org": "terminal-bench",
         "name": "reshard-c4-data",
@@ -24,7 +24,7 @@
             "source": "terminal-bench/terminal-bench-2-1"
         },
         "trial_name": "reshard-c4-data__yMpobKZ",
-        "trials_dir": "/bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full",
+        "trials_dir": "jobs/v23-full",
         "install_only": false,
         "timeout_multiplier": 1.0,
         "agent_timeout_multiplier": null,

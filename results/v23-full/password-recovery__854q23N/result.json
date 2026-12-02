@@ -3,7 +3,7 @@
     "id": "8efaf790-3178-41bd-a682-9318090c1e63",
     "task_name": "terminal-bench/password-recovery",
     "trial_name": "password-recovery__854q23N",
-    "trial_uri": "file:///bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full/password-recovery__854q23N",
+    "trial_uri": "file://jobs/v23-full/password-recovery__854q23N",
     "task_id": {
         "org": "terminal-bench",
         "name": "password-recovery",
@@ -24,7 +24,7 @@
             "source": "terminal-bench/terminal-bench-2-1"
         },
         "trial_name": "password-recovery__854q23N",
-        "trials_dir": "/bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full",
+        "trials_dir": "jobs/v23-full",
         "install_only": false,
         "timeout_multiplier": 1.0,
         "agent_timeout_multiplier": null,

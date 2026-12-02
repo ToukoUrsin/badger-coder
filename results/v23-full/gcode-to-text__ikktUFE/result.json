@@ -3,7 +3,7 @@
     "id": "582a901b-3d3d-49b1-b2b2-ac6fe7da5876",
     "task_name": "terminal-bench/gcode-to-text",
     "trial_name": "gcode-to-text__ikktUFE",
-    "trial_uri": "file:///bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full/gcode-to-text__ikktUFE",
+    "trial_uri": "file://jobs/v23-full/gcode-to-text__ikktUFE",
     "task_id": {
         "org": "terminal-bench",
         "name": "gcode-to-text",
@@ -24,7 +24,7 @@
             "source": "terminal-bench/terminal-bench-2-1"
         },
         "trial_name": "gcode-to-text__ikktUFE",
-        "trials_dir": "/bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full",
+        "trials_dir": "jobs/v23-full",
         "install_only": false,
         "timeout_multiplier": 1.0,
         "agent_timeout_multiplier": null,

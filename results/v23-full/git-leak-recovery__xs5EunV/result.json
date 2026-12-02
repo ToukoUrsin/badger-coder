@@ -3,7 +3,7 @@
     "id": "f5407dad-96da-4da2-b62e-debb235503b5",
     "task_name": "terminal-bench/git-leak-recovery",
     "trial_name": "git-leak-recovery__xs5EunV",
-    "trial_uri": "file:///bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full/git-leak-recovery__xs5EunV",
+    "trial_uri": "file://jobs/v23-full/git-leak-recovery__xs5EunV",
     "task_id": {
         "org": "terminal-bench",
         "name": "git-leak-recovery",
@@ -24,7 +24,7 @@
             "source": "terminal-bench/terminal-bench-2-1"
         },
         "trial_name": "git-leak-recovery__xs5EunV",
-        "trials_dir": "/bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full",
+        "trials_dir": "jobs/v23-full",
         "install_only": false,
         "timeout_multiplier": 1.0,
         "agent_timeout_multiplier": null,

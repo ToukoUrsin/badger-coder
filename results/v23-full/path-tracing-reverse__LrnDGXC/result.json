@@ -3,7 +3,7 @@
     "id": "541ae011-d327-4ffa-9894-191455e33837",
     "task_name": "terminal-bench/path-tracing-reverse",
     "trial_name": "path-tracing-reverse__LrnDGXC",
-    "trial_uri": "file:///bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full/path-tracing-reverse__LrnDGXC",
+    "trial_uri": "file://jobs/v23-full/path-tracing-reverse__LrnDGXC",
     "task_id": {
         "org": "terminal-bench",
         "name": "path-tracing-reverse",
@@ -24,7 +24,7 @@
             "source": "terminal-bench/terminal-bench-2-1"
         },
         "trial_name": "path-tracing-reverse__LrnDGXC",
-        "trials_dir": "/bulk2/runs/hackathons-pipeline/events/kaggle-openagent-coding/jobs/v23-full",
+        "trials_dir": "jobs/v23-full",
         "install_only": false,
         "timeout_multiplier": 1.0,
         "agent_timeout_multiplier": null,
