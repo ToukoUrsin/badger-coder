@@ -1,0 +1,727 @@
+{
+ "job": "v23-full",
+ "n_trials": 89,
+ "n_solved": 40,
+ "tb_score": 0.44944,
+ "total_tokens": 38492736,
+ "token_penalty": 4.33e-05,
+ "leaderboard_score": "0.44939",
+ "mean_wallclock_per_task": "18m 10s",
+ "exceptions": {
+  "VerifierTimeoutError": 1
+ },
+ "per_task": [
+  {
+   "task": "terminal-bench/adaptive-rejection-sampler",
+   "reward": 1.0,
+   "n_input_tokens": 78736,
+   "n_output_tokens": 32904,
+   "agent_sec": 856.497867,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/bn-fit-modify",
+   "reward": 1.0,
+   "n_input_tokens": 138974,
+   "n_output_tokens": 8178,
+   "agent_sec": 425.226266,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/break-filter-js-from-html",
+   "reward": 0.0,
+   "n_input_tokens": 37222,
+   "n_output_tokens": 9090,
+   "agent_sec": 177.967541,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/build-cython-ext",
+   "reward": 0.0,
+   "n_input_tokens": 115717,
+   "n_output_tokens": 2231,
+   "agent_sec": 890.284595,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/build-pmars",
+   "reward": 1.0,
+   "n_input_tokens": 238221,
+   "n_output_tokens": 6187,
+   "agent_sec": 553.297948,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/build-pov-ray",
+   "reward": 1.0,
+   "n_input_tokens": 4410413,
+   "n_output_tokens": 19856,
+   "agent_sec": 3645.696783,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/caffe-cifar-10",
+   "reward": 0.0,
+   "n_input_tokens": 411205,
+   "n_output_tokens": 7522,
+   "agent_sec": 3594.832151,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/cancel-async-tasks",
+   "reward": 0.0,
+   "n_input_tokens": 16679,
+   "n_output_tokens": 4729,
+   "agent_sec": 56.226791,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/chess-best-move",
+   "reward": 0.0,
+   "n_input_tokens": 125489,
+   "n_output_tokens": 53413,
+   "agent_sec": 890.308155,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/circuit-fibsqrt",
+   "reward": 0.0,
+   "n_input_tokens": 740948,
+   "n_output_tokens": 119982,
+   "agent_sec": 3591.003203,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/cobol-modernization",
+   "reward": 0.0,
+   "n_input_tokens": 58460,
+   "n_output_tokens": 23193,
+   "agent_sec": 891.048639,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/code-from-image",
+   "reward": 1.0,
+   "n_input_tokens": 13755,
+   "n_output_tokens": 964,
+   "agent_sec": 79.453613,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/compile-compcert",
+   "reward": 0.0,
+   "n_input_tokens": 352353,
+   "n_output_tokens": 8779,
+   "agent_sec": 2391.181423,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/configure-git-webserver",
+   "reward": 1.0,
+   "n_input_tokens": 80906,
+   "n_output_tokens": 6566,
+   "agent_sec": 890.184994,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/constraints-scheduling",
+   "reward": 1.0,
+   "n_input_tokens": 32058,
+   "n_output_tokens": 8815,
+   "agent_sec": 111.748588,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/count-dataset-tokens",
+   "reward": 1.0,
+   "n_input_tokens": 67665,
+   "n_output_tokens": 3479,
+   "agent_sec": 209.853337,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/crack-7z-hash",
+   "reward": 1.0,
+   "n_input_tokens": 223151,
+   "n_output_tokens": 3682,
+   "agent_sec": 579.444386,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/custom-memory-heap-crash",
+   "reward": 1.0,
+   "n_input_tokens": 292303,
+   "n_output_tokens": 115879,
+   "agent_sec": 1496.526198,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/db-wal-recovery",
+   "reward": 1.0,
+   "n_input_tokens": 41193,
+   "n_output_tokens": 11719,
+   "agent_sec": 184.816704,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/distribution-search",
+   "reward": 1.0,
+   "n_input_tokens": 20197,
+   "n_output_tokens": 14700,
+   "agent_sec": 301.336934,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/dna-assembly",
+   "reward": 0.0,
+   "n_input_tokens": 64030,
+   "n_output_tokens": 72110,
+   "agent_sec": 1790.018198,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/dna-insert",
+   "reward": 0.0,
+   "n_input_tokens": 694083,
+   "n_output_tokens": 98772,
+   "agent_sec": 1156.724337,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/extract-elf",
+   "reward": 1.0,
+   "n_input_tokens": 65025,
+   "n_output_tokens": 13391,
+   "agent_sec": 523.434678,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/extract-moves-from-video",
+   "reward": 0.0,
+   "n_input_tokens": 285914,
+   "n_output_tokens": 13068,
+   "agent_sec": 1733.430638,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/feal-differential-cryptanalysis",
+   "reward": 1.0,
+   "n_input_tokens": 74300,
+   "n_output_tokens": 85706,
+   "agent_sec": 1326.810922,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/feal-linear-cryptanalysis",
+   "reward": 1.0,
+   "n_input_tokens": 155944,
+   "n_output_tokens": 131837,
+   "agent_sec": 1624.811837,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/filter-js-from-html",
+   "reward": 0.0,
+   "n_input_tokens": 25380,
+   "n_output_tokens": 5754,
+   "agent_sec": 100.220888,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/financial-document-processor",
+   "reward": 1.0,
+   "n_input_tokens": 700202,
+   "n_output_tokens": 50108,
+   "agent_sec": 1092.777125,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/fix-code-vulnerability",
+   "reward": 1.0,
+   "n_input_tokens": 179210,
+   "n_output_tokens": 3131,
+   "agent_sec": 374.624299,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/fix-git",
+   "reward": 1.0,
+   "n_input_tokens": 43834,
+   "n_output_tokens": 2146,
+   "agent_sec": 211.538055,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/fix-ocaml-gc",
+   "reward": 1.0,
+   "n_input_tokens": 1112874,
+   "n_output_tokens": 88642,
+   "agent_sec": 2207.798709,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/gcode-to-text",
+   "reward": 0.0,
+   "n_input_tokens": 648636,
+   "n_output_tokens": 55444,
+   "agent_sec": 868.32145,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/git-leak-recovery",
+   "reward": 1.0,
+   "n_input_tokens": 27188,
+   "n_output_tokens": 2872,
+   "agent_sec": 223.860205,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/git-multibranch",
+   "reward": 1.0,
+   "n_input_tokens": 98671,
+   "n_output_tokens": 7134,
+   "agent_sec": 488.222102,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/gpt2-codegolf",
+   "reward": 0.0,
+   "n_input_tokens": 24254,
+   "n_output_tokens": 48663,
+   "agent_sec": 890.553496,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/headless-terminal",
+   "reward": 1.0,
+   "n_input_tokens": 24969,
+   "n_output_tokens": 3171,
+   "agent_sec": 195.792102,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/hf-model-inference",
+   "reward": 1.0,
+   "n_input_tokens": 92808,
+   "n_output_tokens": 4824,
+   "agent_sec": 734.351092,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/install-windows-3.11",
+   "reward": 0.0,
+   "n_input_tokens": 69254,
+   "n_output_tokens": 5162,
+   "agent_sec": 223.736808,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/kv-store-grpc",
+   "reward": 1.0,
+   "n_input_tokens": 29317,
+   "n_output_tokens": 2584,
+   "agent_sec": 318.910389,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/large-scale-text-editing",
+   "reward": 0.0,
+   "n_input_tokens": 392453,
+   "n_output_tokens": 31169,
+   "agent_sec": 1190.738893,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/largest-eigenval",
+   "reward": 0.0,
+   "n_input_tokens": 141949,
+   "n_output_tokens": 16370,
+   "agent_sec": 623.644396,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/llm-inference-batching-scheduler",
+   "reward": 0.0,
+   "n_input_tokens": 196516,
+   "n_output_tokens": 45080,
+   "agent_sec": 1790.200096,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/log-summary-date-ranges",
+   "reward": 1.0,
+   "n_input_tokens": 26554,
+   "n_output_tokens": 1946,
+   "agent_sec": 462.686291,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/mailman",
+   "reward": 0.0,
+   "n_input_tokens": 2038963,
+   "n_output_tokens": 77113,
+   "agent_sec": 1734.004637,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/make-doom-for-mips",
+   "reward": 0.0,
+   "n_input_tokens": 314619,
+   "n_output_tokens": 5294,
+   "agent_sec": 890.360834,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/make-mips-interpreter",
+   "reward": 0.0,
+   "n_input_tokens": 2112157,
+   "n_output_tokens": 103917,
+   "agent_sec": 1790.712428,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/mcmc-sampling-stan",
+   "reward": 0.0,
+   "n_input_tokens": 53484,
+   "n_output_tokens": 1385,
+   "agent_sec": 1790.619933,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/merge-diff-arc-agi-task",
+   "reward": 0.0,
+   "n_input_tokens": 17912,
+   "n_output_tokens": 4780,
+   "agent_sec": 890.081767,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/model-extraction-relu-logits",
+   "reward": 0.0,
+   "n_input_tokens": 33486,
+   "n_output_tokens": 19806,
+   "agent_sec": 742.841236,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/modernize-scientific-stack",
+   "reward": 1.0,
+   "n_input_tokens": 31492,
+   "n_output_tokens": 2357,
+   "agent_sec": 134.195418,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/mteb-leaderboard",
+   "reward": 0.0,
+   "n_input_tokens": 342646,
+   "n_output_tokens": 10611,
+   "agent_sec": 3571.424704,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/mteb-retrieve",
+   "reward": 0.0,
+   "n_input_tokens": 253997,
+   "n_output_tokens": 9165,
+   "agent_sec": 1114.187775,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/multi-source-data-merger",
+   "reward": 1.0,
+   "n_input_tokens": 31330,
+   "n_output_tokens": 4027,
+   "agent_sec": 273.055534,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/nginx-request-logging",
+   "reward": 1.0,
+   "n_input_tokens": 39099,
+   "n_output_tokens": 5413,
+   "agent_sec": 345.827825,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/openssl-selfsigned-cert",
+   "reward": 0.0,
+   "n_input_tokens": 22810,
+   "n_output_tokens": 2488,
+   "agent_sec": 890.590761,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/overfull-hbox",
+   "reward": 1.0,
+   "n_input_tokens": 436015,
+   "n_output_tokens": 19119,
+   "agent_sec": 740.224548,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/password-recovery",
+   "reward": 0.0,
+   "n_input_tokens": 368268,
+   "n_output_tokens": 35842,
+   "agent_sec": 850.687666,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/path-tracing-reverse",
+   "reward": 0.0,
+   "n_input_tokens": 3811716,
+   "n_output_tokens": 94189,
+   "agent_sec": 1778.823467,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/path-tracing",
+   "reward": 0.0,
+   "n_input_tokens": 192610,
+   "n_output_tokens": 10855,
+   "agent_sec": 1790.233191,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/polyglot-c-py",
+   "reward": 1.0,
+   "n_input_tokens": 98400,
+   "n_output_tokens": 51238,
+   "agent_sec": 685.380841,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/polyglot-rust-c",
+   "reward": 0.0,
+   "n_input_tokens": 13199,
+   "n_output_tokens": 64907,
+   "agent_sec": 890.012411,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/portfolio-optimization",
+   "reward": 1.0,
+   "n_input_tokens": 93323,
+   "n_output_tokens": 8029,
+   "agent_sec": 340.029686,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/protein-assembly",
+   "reward": 0.0,
+   "n_input_tokens": 1412204,
+   "n_output_tokens": 71768,
+   "agent_sec": 1790.925781,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/prove-plus-comm",
+   "reward": 1.0,
+   "n_input_tokens": 13254,
+   "n_output_tokens": 3427,
+   "agent_sec": 92.18724,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/pypi-server",
+   "reward": 1.0,
+   "n_input_tokens": 96083,
+   "n_output_tokens": 8735,
+   "agent_sec": 556.01108,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/pytorch-model-cli",
+   "reward": 0.0,
+   "n_input_tokens": 103794,
+   "n_output_tokens": 7544,
+   "agent_sec": 372.291596,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/pytorch-model-recovery",
+   "reward": 0.0,
+   "n_input_tokens": 53024,
+   "n_output_tokens": 4945,
+   "agent_sec": 890.720257,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/qemu-alpine-ssh",
+   "reward": 0.0,
+   "n_input_tokens": 28589,
+   "n_output_tokens": 14982,
+   "agent_sec": 890.020019,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/qemu-startup",
+   "reward": 0.0,
+   "n_input_tokens": 153488,
+   "n_output_tokens": 15796,
+   "agent_sec": 866.871331,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/query-optimize",
+   "reward": 0.0,
+   "n_input_tokens": 92027,
+   "n_output_tokens": 7768,
+   "agent_sec": 698.295389,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/raman-fitting",
+   "reward": 0.0,
+   "n_input_tokens": 185357,
+   "n_output_tokens": 28174,
+   "agent_sec": 394.930432,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/regex-chess",
+   "reward": 0.0,
+   "n_input_tokens": 838475,
+   "n_output_tokens": 217179,
+   "agent_sec": 3590.267527,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/regex-log",
+   "reward": 1.0,
+   "n_input_tokens": 21538,
+   "n_output_tokens": 28060,
+   "agent_sec": 890.160648,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/reshard-c4-data",
+   "reward": 1.0,
+   "n_input_tokens": 559364,
+   "n_output_tokens": 30150,
+   "agent_sec": 703.15528,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/rstan-to-pystan",
+   "reward": 1.0,
+   "n_input_tokens": 1238699,
+   "n_output_tokens": 26796,
+   "agent_sec": 1353.209133,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/sam-cell-seg",
+   "reward": 0.0,
+   "n_input_tokens": 2251080,
+   "n_output_tokens": 32244,
+   "agent_sec": 5991.933114,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/sanitize-git-repo",
+   "reward": 0.0,
+   "n_input_tokens": 628640,
+   "n_output_tokens": 12071,
+   "agent_sec": 596.73255,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/schemelike-metacircular-eval",
+   "reward": 0.0,
+   "n_input_tokens": 485590,
+   "n_output_tokens": 106620,
+   "agent_sec": 2391.024965,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/sparql-university",
+   "reward": 1.0,
+   "n_input_tokens": 128469,
+   "n_output_tokens": 11383,
+   "agent_sec": 257.1003,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/sqlite-db-truncate",
+   "reward": 1.0,
+   "n_input_tokens": 83868,
+   "n_output_tokens": 21903,
+   "agent_sec": 206.152274,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/sqlite-with-gcov",
+   "reward": 0.0,
+   "n_input_tokens": 92928,
+   "n_output_tokens": 3117,
+   "agent_sec": 312.242677,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/torch-pipeline-parallelism",
+   "reward": 0.0,
+   "n_input_tokens": 31747,
+   "n_output_tokens": 15051,
+   "agent_sec": 890.688415,
+   "exception": "VerifierTimeoutError"
+  },
+  {
+   "task": "terminal-bench/torch-tensor-parallelism",
+   "reward": 0.0,
+   "n_input_tokens": 61410,
+   "n_output_tokens": 13625,
+   "agent_sec": 890.055767,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/train-fasttext",
+   "reward": 0.0,
+   "n_input_tokens": 423910,
+   "n_output_tokens": 8637,
+   "agent_sec": 3590.577057,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/tune-mjcf",
+   "reward": 0.0,
+   "n_input_tokens": 293714,
+   "n_output_tokens": 33148,
+   "agent_sec": 890.897985,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/video-processing",
+   "reward": 0.0,
+   "n_input_tokens": 2994335,
+   "n_output_tokens": 110358,
+   "agent_sec": 2327.572762,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/vulnerable-secret",
+   "reward": 1.0,
+   "n_input_tokens": 94385,
+   "n_output_tokens": 8613,
+   "agent_sec": 460.171942,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/winning-avg-corewars",
+   "reward": 1.0,
+   "n_input_tokens": 384300,
+   "n_output_tokens": 30998,
+   "agent_sec": 1039.245402,
+   "exception": null
+  },
+  {
+   "task": "terminal-bench/write-compressor",
+   "reward": 0.0,
+   "n_input_tokens": 27896,
+   "n_output_tokens": 85453,
+   "agent_sec": 890.991534,
+   "exception": null
+  }
+ ]
+}

@@ -10,18 +10,18 @@ Built by Touko Ursin with AI agents (Claude): the agents wrote the code, ran the
 
 | field | value |
 |---|---|
-| code_url | https://github.com/ToukoUrsin/badger-coder (private until a full run exists) |
-| scaffold | own Harbor BaseAgent (badger 2.3.1), native tool calling |
+| code_url | https://github.com/ToukoUrsin/badger-coder/tree/v1.0-submission |
+| scaffold | own Harbor BaseAgent (badger 2.3.1): one native tool-calling loop, finish gate, time awareness, context compaction |
 | model | nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4 |
-| quantization | NVFP4 (4-bit floating point weights) |
+| quantization | NVFP4 (4-bit floating point weights, NVIDIA's published checkpoint) |
 | reported_vram | 77.1 GB |
-| tb_score | pending: the scored run (jobs/v23-full) has 37 of 89 tasks done, 10 solved |
-| total_tokens | pending |
-| leaderboard_score | pending |
-| gpu | hosted: NVIDIA API catalog endpoint nvidia/nemotron-3.5-super-vl-120b-a12b (NVIDIA's hardware) |
-| mean_wallclock_per_task | pending |
+| tb_score | 0.44944 |
+| total_tokens | 38492736 |
+| leaderboard_score | 0.44939 |
+| gpu | hosted: NVIDIA API catalog endpoint nvidia/nemotron-3.5-super-vl-120b-a12b (free tier; NVIDIA's hardware, not disclosed) |
+| mean_wallclock_per_task | 18m 10s |
 
-Status 2026-12-02: the scored run is incomplete (37 of 89 tasks). See "Notes on the numbers".
+40 of 89 tasks solved on the full Terminal-Bench 2.1 run (job v23-full, one attempt per task). Per-task rows: [results/numbers.json](results/numbers.json). Report: [WRITEUP.md](WRITEUP.md).
 
 ## Run it
 
@@ -67,7 +67,9 @@ Any OpenAI-compatible server that serves the same checkpoint (for example vLLM w
 ## Notes on the numbers
 
 - `total_tokens` is Harbor's `n_input_tokens + n_output_tokens` summed over the 89 trials. When a streamed call was cut by the per-call cap the server sends no usage; those calls are counted with an estimate of 3.5 characters per token.
-- The free NVIDIA endpoint limited this key to about 5 successful requests per minute from 07:50 UTC on 2026-12-02 (after a 29-agent burst), so a full run at a pace that does not starve the agents takes about 8 hours. The scored job ran at 8 and then 4 agents. Trials that a job restart interrupted were deleted by Harbor and run again from scratch; each task has exactly one scored attempt.
+- The free NVIDIA endpoint limited this key to about 5 successful requests per minute from 07:50 UTC on 2026-12-02 (after a 29-agent burst). The scored job ran at 8, then 4, then 2 agents (the last 52 tasks at 2), with `LLM_RPM=12 AGENT_MAX_BUDGET_SEC=6000`. Trials that a job restart interrupted were deleted by Harbor and run again from scratch; each task has exactly one scored attempt. The first 9 trials ran with agent 2.3.0, the rest with 2.3.1 (limiter backoff only).
+- `AGENT_MAX_BUDGET_SEC=6000` made the agent stop itself at 100 minutes on the two tasks with longer limits (sam-cell-seg: failed; build-pov-ray: solved in 61 min). Harbor applied every task's own limit.
+- No closed-weight model is called anywhere in the agent. Development used Claude agents to write code, not to run tasks.
 
 ## Credits
 
