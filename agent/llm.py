@@ -32,9 +32,9 @@ _PREFIXES = ("openai/", "hosted_vllm/", "nvidia_nim/", "ollama/")
 class _RateLimiter:
     """Sliding-window limiter shared by every agent instance in this process.
 
-    Adaptive: a 429 lowers the allowed rate for everyone (x0.7, floor 4/min) and success raises it
-    slowly back to the configured cap, so many agents back off together instead of hammering a
-    busy endpoint.
+    Adaptive: a 429 lowers the allowed rate for everyone (x0.9, floor 6/min) and each success raises
+    it by 1/min back to the configured cap, so many agents back off together instead of hammering a
+    busy endpoint, without settling far below what the endpoint actually allows.
     """
 
     def __init__(self, rpm: int):
@@ -44,10 +44,10 @@ class _RateLimiter:
         self.lock = asyncio.Lock()
 
     def throttled(self) -> None:
-        self.rpm = max(4.0, self.rpm * 0.7)
+        self.rpm = max(min(6.0, self.cap), self.rpm * 0.9)
 
     def succeeded(self) -> None:
-        self.rpm = min(self.cap, self.rpm + 0.5)
+        self.rpm = min(self.cap, self.rpm + 1.0)
 
     async def wait(self, deadline: float | None = None) -> None:
         if self.cap <= 0:
