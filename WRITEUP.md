@@ -25,7 +25,7 @@ The two ideas that mattered most:
 1. **Fix the plumbing before the prompt.** The first full run lost tasks to a wrong time budget, reasoning that ran out of output room and dropped connections. None of that is model skill.
 2. **Pace beats parallelism on a shared endpoint.** The free key was throttled to about 5 successful requests per minute for most of the run. With 8 or 4 agents sharing it, each agent got about one call a minute and most tasks ran out of time half done (10 of the first 37 tasks solved). With 2 agents, each got about 1.5 calls a minute and 30 of the last 52 tasks were solved. These are different tasks, so this is not a controlled comparison, but the trajectories show the same thing: time ran out between turns, not inside them.
 
-Built by Touko Ursin with AI agents (Claude): the agents wrote the code, ran every benchmark job and drafted this report. Every number here is recomputable from the repo: `results/v23-full/` holds Harbor's `result.json` and test report for each of the 89 trials, `scripts/numbers.py` gives the card and `scripts/stats.py` the other statistics. Full trajectories and console logs are in the release tarball (https://github.com/ToukoUrsin/badger-coder/releases/tag/v1.0-submission).
+Built by Touko Ursin with AI agents (Claude): the agents wrote the code, ran every benchmark job and drafted this report. Every number here is recomputable from the repo: `results/v23-full/` holds Harbor's `result.json` and test report for each of the 89 trials, `scripts/numbers.py` gives the card and `scripts/stats.py` the other statistics. Full trajectories and console logs are in the [v1.0-submission release](https://github.com/ToukoUrsin/badger-coder/releases/tag/v1.0-submission).
 
 ## 2. Architecture
 
