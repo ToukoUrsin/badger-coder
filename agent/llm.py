@@ -111,14 +111,26 @@ class LLMClient:
                 attempt += 1
                 status = getattr(e, "status_code", None)
                 msg = str(e)
+                # 422 = the provider's input screen rejected the request: retrying the same input
+                # cannot help, so let the caller change it.
+                if status == 422:
+                    raise
                 # A request that is too long will not succeed on retry: let the caller shrink it.
                 if status == 400 and ("context" in msg.lower() or "length" in msg.lower() or "token" in msg.lower()):
                     raise
-                if attempt > 30 or (deadline is not None and time.monotonic() > deadline):
+                if (attempt > 30 and status != 429) or attempt > 400 or (deadline is not None and time.monotonic() > deadline):
                     raise
-                wait = min(60.0, 2.0 * (1.6 ** min(attempt, 8))) + random.random() * 2
+                if status == 429:
+                    # The free endpoint rejects a share of requests when it is busy; a rejected
+                    # request costs nothing, so retry soon instead of backing off for minutes.
+                    wait = min(12.0, 2.0 * (1.3 ** min(attempt, 10))) + random.random() * 3
+                else:
+                    wait = min(60.0, 2.0 * (1.6 ** min(attempt, 8))) + random.random() * 2
                 if logger is not None:
-                    logger.warning("LLM retry %d after %s: %s", attempt, status, msg[:200])
+                    if status != 429 or attempt % 10 == 1:
+                        logger.warning("LLM retry %d after %s: %s", attempt, status, msg[:200])
+                if deadline is not None:
+                    wait = min(wait, max(0.0, deadline - time.monotonic()))
                 await asyncio.sleep(wait)
 
     async def _stream(self, messages, tools, kwargs, deadline):

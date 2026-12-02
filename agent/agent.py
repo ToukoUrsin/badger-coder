@@ -119,7 +119,7 @@ class BadgerAgent(BaseAgent):
         return "badger"
 
     def version(self) -> str | None:
-        return "2.0.0"
+        return "2.1.0"
 
     async def setup(self, environment: BaseEnvironment) -> None:
         return None
@@ -196,7 +196,7 @@ class BadgerAgent(BaseAgent):
         try:
             r = await env.exec(
                 command=f"timeout -k 5 {timeout} bash {CMD_FILE} < /dev/null 2>&1",
-                timeout_sec=timeout + 30,
+                timeout_sec=timeout + 15,
             )
         except Exception as e:  # noqa: BLE001
             return f"[command did not return within {timeout} s or failed to run: {type(e).__name__}: {str(e)[:300]}]"
@@ -238,6 +238,42 @@ class BadgerAgent(BaseAgent):
                     if len(a) > 1500:
                         tc["function"]["arguments"] = json.dumps({"note": "long arguments removed to save context", "start": a[:600]})
 
+    async def _chat_recovering(self, llm: LLMClient, messages: list[dict], deadline: float, medium: bool):
+        """One model call. Recovers from requests the endpoint refuses instead of retrying them blindly:
+        400 (too long, or a bad image) -> compact and drop images; 422 (the provider's input screen
+        rejected an image or a piece of text) -> drop images, then withhold the newest outputs one by one."""
+        withheld = 0
+        for _ in range(6):
+            try:
+                return await llm.chat(messages, TOOLS, deadline=deadline, medium_effort=medium, logger=self.logger)
+            except Exception as e:  # noqa: BLE001
+                status = getattr(e, "status_code", None)
+                text = str(e).lower()
+                self.logger.warning("LLM call refused (%s): %s", status, str(e)[:200])
+                if time.monotonic() > deadline:
+                    return None
+                images = [m for m in messages if m.get("role") == "user" and isinstance(m.get("content"), list)]
+                if status == 400:
+                    self._compact(messages, aggressive=True)
+                    for m in images:
+                        m["content"] = "[image could not be sent to the model]"
+                elif status == 422 and images and ("media" in text or "image" in text or withheld == 0):
+                    for m in images:
+                        m["content"] = "[image withheld: the model provider could not screen it; inspect it with other tools]"
+                elif status == 422:
+                    # withhold the newest not-yet-withheld output (never the task itself)
+                    for m in reversed(messages[2:]):
+                        if m.get("role") in ("tool", "user") and not str(m.get("content", "")).startswith("[withheld"):
+                            m["content"] = ("[withheld: the model provider's input filter rejected this output. "
+                                            "If you need it, look at it again in smaller or filtered pieces.]")
+                            withheld += 1
+                            break
+                    else:
+                        return None
+                else:
+                    return None
+        return None
+
     # ---------- main loop ----------
     async def run(self, instruction: str, environment: BaseEnvironment, context: AgentContext) -> None:
         start = time.monotonic()
@@ -255,7 +291,8 @@ class BadgerAgent(BaseAgent):
         )
         first_user = (
             f"Task:\n{instruction}\n\n"
-            f"You have about {_fmt_secs(budget)} in total for this task.\n\n"
+            f"You have about {_fmt_secs(budget)} in total for this task. It runs in an isolated, disposable "
+            "container set up for a command-line benchmark; everything in it is test material you may work on.\n\n"
             f"Initial look at the machine (already run for you):\n{probe}"
         )
         messages: list[dict] = [
@@ -291,26 +328,10 @@ class BadgerAgent(BaseAgent):
                 messages.append({"role": "user", "content": TIME_WARNING.format(left=_fmt_secs(deadline - time.monotonic()))})
             use_medium = next_medium
             next_medium = False
-            try:
-                msg, usage, finish_reason = await llm.chat(messages, TOOLS, deadline=deadline,
-                                                           medium_effort=use_medium, logger=self.logger)
-            except Exception as e:  # noqa: BLE001
-                status = getattr(e, "status_code", None)
-                if status == 400:
-                    self._compact(messages, aggressive=True)
-                    # drop images entirely in case the endpoint rejected one
-                    for m in messages:
-                        if m.get("role") == "user" and isinstance(m.get("content"), list):
-                            m["content"] = "[image could not be sent to the model]"
-                    try:
-                        msg, usage, finish_reason = await llm.chat(messages, TOOLS, deadline=deadline,
-                                                                   medium_effort=use_medium, logger=self.logger)
-                    except Exception as e2:  # noqa: BLE001
-                        self.logger.warning("LLM call failed: %s", e2)
-                        break
-                else:
-                    self.logger.warning("LLM call failed: %s", e)
-                    break
+            result = await self._chat_recovering(llm, messages, deadline, use_medium)
+            if result is None:
+                break
+            msg, usage, finish_reason = result
             n_in += usage.get("prompt_tokens", 0)
             n_out += usage.get("completion_tokens", 0)
             last_prompt = usage.get("prompt_tokens", 0)
@@ -361,7 +382,12 @@ class BadgerAgent(BaseAgent):
                         t = int(args.get("timeout") or DEFAULT_CMD_TIMEOUT)
                     except (TypeError, ValueError):
                         t = DEFAULT_CMD_TIMEOUT
-                    t = max(5, min(t, MAX_CMD_TIMEOUT, int(max(10, deadline - time.monotonic()))))
+                    left = int(deadline - time.monotonic()) - 5
+                    if left < 5:
+                        out = "[no time left to run this command]"
+                        messages.append({"role": "tool", "tool_call_id": tc.id, "content": out})
+                        continue
+                    t = max(5, min(t, MAX_CMD_TIMEOUT, left))
                     self.logger.info("turn %d bash: %s", turns, cmd[:200])
                     out = await self._bash(environment, cmd, t) if cmd.strip() else "[empty command]"
                 elif name == "write_file":

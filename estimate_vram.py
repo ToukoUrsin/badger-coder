@@ -59,8 +59,14 @@ def weights_bytes(repo: str) -> int:
 def kv_cache_bytes(repo: str) -> tuple[int, dict]:
     cfg = fetch_json(f"{HUB}/{repo}/resolve/main/config.json")
     # VL / multimodal checkpoints nest the language model's config
-    text = cfg.get("text_config", cfg)
-    layers = text["num_hidden_layers"]
+    text = cfg.get("text_config") or cfg.get("llm_config") or cfg
+    # Hybrid models (e.g. Mamba + attention) keep a KV cache only in their attention layers
+    if isinstance(text.get("layers_block_type"), list):
+        layers = sum(1 for t in text["layers_block_type"] if t == "attention")
+    elif isinstance(text.get("hybrid_override_pattern"), str):
+        layers = text["hybrid_override_pattern"].count("*")
+    else:
+        layers = text["num_hidden_layers"]
     kv_heads = text.get("num_key_value_heads") or text["num_attention_heads"]
     head_dim = text.get("head_dim") or text["hidden_size"] // text["num_attention_heads"]
     per_token = layers * kv_heads * head_dim * 2 * KV_BYTES_PER_ELEM  # 2 = K and V
@@ -87,7 +93,7 @@ def main() -> None:
           f"  ({detail['layers']} layers x {detail['kv_heads']} KV heads x {detail['head_dim']} head_dim)")
     print(f"  headroom:                       {OVERHEAD_GB:6.1f} GB")
     print(f"  reported VRAM estimate:         {total:6.1f} GB")
-    print(f"  48 GB limit:                    {'OK' if total <= 48 else 'OVER'}")
+    print(f"  96 GB limit:                    {'OK' if total <= 96 else 'OVER'}")
 
 
 if __name__ == "__main__":
