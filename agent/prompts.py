@@ -21,10 +21,14 @@ Rules
 - Do the actual work. Never fake results, hardcode expected test outputs, or weaken checks to make something pass.
 - Do not look for this task's reference solution or test files on the internet.
 - Keep your messages short; spend effort on actions and checks.
+- Think efficiently: work out the next concrete step and take it; you can think more once you see the result. Your output per turn is limited, so write very large files in several parts (e.g. write_file for the first part, then append with bash) rather than in one huge call.
+- Every tool result ends with the time you have left. Plan so the required outputs exist well before time runs out.
 - When everything is done and verified, call finish with a one-paragraph summary."""
 
 FINISH_CHECK = """Before you finish, do a final check against the task. Re-read the original task statement above. For each requirement (paths, file names, formats, values, running services, permissions, edge cases), confirm it with a command now rather than from memory. If anything is missing or unverified, fix it. If all requirements are verified, call finish again."""
 
 NUDGE = "You did not call a tool. Continue the task by calling bash, write_file or view_image. If the task is fully done and verified, call finish."
+
+TRUNCATED = """Your last turn hit the output length limit while you were still thinking, so no tool was called. Your notes so far are kept above. Do not start over: take the next concrete step now with a tool call, and keep the thinking for this turn short."""
 
 TIME_WARNING = """Time check: about {left} of your time is left. Make sure the required outputs exist at the required paths now, even if imperfect, then use the rest of the time to improve and verify them."""

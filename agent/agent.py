@@ -28,7 +28,7 @@ from harbor.environments.base import BaseEnvironment
 from harbor.models.agent.context import AgentContext
 
 from agent.llm import LLMClient
-from agent.prompts import FINISH_CHECK, NUDGE, SYSTEM_PROMPT, TIME_WARNING
+from agent.prompts import FINISH_CHECK, NUDGE, SYSTEM_PROMPT, TIME_WARNING, TRUNCATED
 
 MAX_TURNS = int(os.environ.get("AGENT_MAX_TURNS", "400"))
 DEFAULT_CMD_TIMEOUT = 180
@@ -37,6 +37,7 @@ OUT_HEAD = 4000
 OUT_TAIL = 6000
 COMPACT_AT_TOKENS = int(os.environ.get("AGENT_COMPACT_AT_TOKENS", "100000"))
 KEEP_RECENT = 12
+REASONING_KEEP = 6000  # characters of cut-off thinking carried into the next turn
 CHUNK = 60000  # bytes of base64 per exec call (a single argv string is capped at 128 KiB)
 
 CWD_FILE = "/tmp/.badger_cwd"
@@ -118,13 +119,19 @@ class BadgerAgent(BaseAgent):
         return "badger"
 
     def version(self) -> str | None:
-        return "1.0.0"
+        return "2.0.0"
 
     async def setup(self, environment: BaseEnvironment) -> None:
         return None
 
     # ---------- helpers ----------
     def _time_budget(self) -> float:
+        """The task's agent time limit, optionally capped by AGENT_MAX_BUDGET_SEC (the agent may stop early)."""
+        t = self._task_time_limit()
+        cap = os.environ.get("AGENT_MAX_BUDGET_SEC")
+        return min(t, float(cap)) if cap else t
+
+    def _task_time_limit(self) -> float:
         """The task's agent time limit in seconds (read from the trial config / task.toml)."""
         env = os.environ.get("AGENT_TIME_BUDGET_SEC")
         if env:
@@ -132,8 +139,10 @@ class BadgerAgent(BaseAgent):
         try:  # the Trial object that owns this agent knows the effective limit
             import gc
 
+            from harbor.trial.trial import Trial
+
             for obj in gc.get_objects():
-                if type(obj).__name__ == "Trial" and getattr(obj, "agent", None) is self:
+                if isinstance(obj, Trial) and (getattr(obj, "agent", None) is self or getattr(obj, "user_agent", None) is self):
                     t = getattr(obj, "_agent_timeout_sec", None)
                     if t:
                         return float(t)
@@ -235,6 +244,7 @@ class BadgerAgent(BaseAgent):
         budget = self._time_budget()
         deadline = start + budget - 10
         llm = LLMClient(model_name=self.model_name)
+        self.logger.info("badger %s: model=%s time_budget=%.0fs", self.version(), llm.model, budget)
 
         probe = await self._bash(
             environment,
@@ -258,13 +268,15 @@ class BadgerAgent(BaseAgent):
         warned = False
         last_prompt = 0
         no_tool_streak = 0
+        next_medium = False
+        truncated_turns = 0
         log_path = Path(self.logs_dir) / "badger_trajectory.json"
 
         def record(done: bool = False) -> None:
             context.n_input_tokens = n_in
             context.n_output_tokens = n_out
             context.metadata = {"turns": turns, "finished": done, "model": llm.model, "time_budget_sec": budget,
-                                "elapsed_sec": round(time.monotonic() - start, 1)}
+                                "elapsed_sec": round(time.monotonic() - start, 1), "truncated_turns": truncated_turns}
             try:
                 log_path.write_text(json.dumps(messages, indent=1, default=str)[:20_000_000])
             except Exception:  # noqa: BLE001
@@ -277,8 +289,11 @@ class BadgerAgent(BaseAgent):
             if not warned and time.monotonic() - start > 0.75 * budget:
                 warned = True
                 messages.append({"role": "user", "content": TIME_WARNING.format(left=_fmt_secs(deadline - time.monotonic()))})
+            use_medium = next_medium
+            next_medium = False
             try:
-                msg, usage = await llm.chat(messages, TOOLS, deadline=deadline)
+                msg, usage, finish_reason = await llm.chat(messages, TOOLS, deadline=deadline,
+                                                           medium_effort=use_medium, logger=self.logger)
             except Exception as e:  # noqa: BLE001
                 status = getattr(e, "status_code", None)
                 if status == 400:
@@ -288,7 +303,8 @@ class BadgerAgent(BaseAgent):
                         if m.get("role") == "user" and isinstance(m.get("content"), list):
                             m["content"] = "[image could not be sent to the model]"
                     try:
-                        msg, usage = await llm.chat(messages, TOOLS, deadline=deadline)
+                        msg, usage, finish_reason = await llm.chat(messages, TOOLS, deadline=deadline,
+                                                                   medium_effort=use_medium, logger=self.logger)
                     except Exception as e2:  # noqa: BLE001
                         self.logger.warning("LLM call failed: %s", e2)
                         break
@@ -310,7 +326,18 @@ class BadgerAgent(BaseAgent):
 
             if not tool_calls:
                 no_tool_streak += 1
-                messages.append({"role": "user", "content": NUDGE})
+                if finish_reason == "length":
+                    # The model spent its whole output budget thinking. Keep the tail of that
+                    # thinking so the work is not lost, and ask for an action at medium effort.
+                    reasoning = getattr(msg, "reasoning_content", None) or (getattr(msg, "model_extra", None) or {}).get("reasoning_content") or ""
+                    truncated_turns += 1
+                    if reasoning:
+                        assistant["content"] = (assistant["content"] + "\n" if assistant["content"] else "") + \
+                            "[my notes so far, cut off by the length limit]\n..." + reasoning[-REASONING_KEEP:]
+                    messages.append({"role": "user", "content": TRUNCATED})
+                    next_medium = True
+                else:
+                    messages.append({"role": "user", "content": NUDGE})
                 record()
                 if no_tool_streak >= 6:
                     break
@@ -364,6 +391,8 @@ class BadgerAgent(BaseAgent):
                         out = FINISH_CHECK
                 else:
                     out = f"[unknown tool {name}; use bash, write_file, view_image or finish]"
+                if not done:
+                    out = f"{out}\n[time left: {_fmt_secs(deadline - time.monotonic())}]"
                 messages.append({"role": "tool", "tool_call_id": tc.id, "content": out})
             for p, url in pending_images:
                 messages.append({"role": "user", "content": [

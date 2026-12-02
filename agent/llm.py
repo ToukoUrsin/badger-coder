@@ -10,10 +10,12 @@ Config (environment variables, optionally from a .env file next to the repo root
 """
 
 import asyncio
+import json
 import os
 import random
 import time
 from collections import deque
+from types import SimpleNamespace
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -68,6 +70,14 @@ def resolve_model(model_name: str | None) -> str:
     return model
 
 
+def _est_tokens(obj) -> int:
+    """Rough token estimate (~3.5 characters per token), used only when the server sends no usage."""
+    try:
+        return int(len(json.dumps(obj, default=str)) / 3.5)
+    except Exception:  # noqa: BLE001
+        return 0
+
+
 class LLMClient:
     def __init__(self, model_name: str | None = None):
         self.model = resolve_model(model_name)
@@ -80,32 +90,23 @@ class LLMClient:
         )
         self.temperature = float(os.environ.get("LLM_TEMPERATURE", "1.0"))
         self.top_p = float(os.environ.get("LLM_TOP_P", "0.95"))
-        self.max_tokens = int(os.environ.get("LLM_MAX_TOKENS", "16384"))
+        self.max_tokens = int(os.environ.get("LLM_MAX_TOKENS", "32768"))
 
-    async def chat(self, messages: list[dict], tools: list[dict], deadline: float | None = None):
-        """Returns (message, usage_dict). Retries transient errors until the deadline."""
+    async def chat(self, messages: list[dict], tools: list[dict], deadline: float | None = None,
+                   medium_effort: bool = False, logger=None):
+        """Returns (message, usage_dict, finish_reason). Retries transient errors until the deadline.
+
+        medium_effort uses the model's documented "on (medium)" reasoning level
+        (chat_template_kwargs enable_thinking + medium_effort), which thinks less per turn.
+        """
         attempt = 0
+        kwargs = {"enable_thinking": True}
+        if medium_effort:
+            kwargs["medium_effort"] = True
         while True:
             await _limiter().wait()
             try:
-                resp = await self.client.chat.completions.create(
-                    model=self.model,
-                    messages=messages,
-                    tools=tools,
-                    tool_choice="auto",
-                    temperature=self.temperature,
-                    top_p=self.top_p,
-                    max_tokens=self.max_tokens,
-                )
-                if not resp.choices:
-                    raise RuntimeError("empty choices")
-                usage = {}
-                if resp.usage is not None:
-                    usage = {
-                        "prompt_tokens": resp.usage.prompt_tokens or 0,
-                        "completion_tokens": resp.usage.completion_tokens or 0,
-                    }
-                return resp.choices[0].message, usage
+                return await self._stream(messages, tools, kwargs, deadline)
             except Exception as e:  # noqa: BLE001
                 attempt += 1
                 status = getattr(e, "status_code", None)
@@ -116,4 +117,85 @@ class LLMClient:
                 if attempt > 30 or (deadline is not None and time.monotonic() > deadline):
                     raise
                 wait = min(60.0, 2.0 * (1.6 ** min(attempt, 8))) + random.random() * 2
+                if logger is not None:
+                    logger.warning("LLM retry %d after %s: %s", attempt, status, msg[:200])
                 await asyncio.sleep(wait)
+
+    async def _stream(self, messages, tools, kwargs, deadline):
+        """Streamed request: keeps long generations alive and lets us stop a turn that runs too long.
+
+        Returns (message, usage, finish_reason). finish_reason is "length" when the model hit
+        max_tokens or the per-call time cap before acting.
+        """
+        call_cap = float(os.environ.get("LLM_CALL_CAP_SEC", "420"))
+        t_end = time.monotonic() + call_cap
+        if deadline is not None:
+            t_end = min(t_end, deadline)
+        stream = await self.client.chat.completions.create(
+            model=self.model,
+            messages=messages,
+            tools=tools,
+            tool_choice="auto",
+            temperature=self.temperature,
+            top_p=self.top_p,
+            max_tokens=self.max_tokens,
+            stream=True,
+            stream_options={"include_usage": True},
+            extra_body={"chat_template_kwargs": kwargs},
+        )
+        content: list[str] = []
+        reasoning: list[str] = []
+        calls: dict[int, dict] = {}
+        finish = None
+        usage: dict = {}
+        cut = False
+        try:
+            async for chunk in stream:
+                if getattr(chunk, "usage", None):
+                    usage = {"prompt_tokens": chunk.usage.prompt_tokens or 0,
+                             "completion_tokens": chunk.usage.completion_tokens or 0}
+                if chunk.choices:
+                    ch = chunk.choices[0]
+                    d = ch.delta
+                    if d is not None:
+                        if d.content:
+                            content.append(d.content)
+                        rc = getattr(d, "reasoning_content", None) or (getattr(d, "model_extra", None) or {}).get("reasoning_content")
+                        if rc:
+                            reasoning.append(rc)
+                        for tc in d.tool_calls or []:
+                            slot = calls.setdefault(tc.index or 0, {"id": None, "name": "", "args": ""})
+                            if tc.id:
+                                slot["id"] = tc.id
+                            if tc.function is not None:
+                                if tc.function.name:
+                                    slot["name"] = tc.function.name
+                                if tc.function.arguments:
+                                    slot["args"] += tc.function.arguments
+                    if ch.finish_reason:
+                        finish = ch.finish_reason
+                if time.monotonic() > t_end and finish is None:
+                    cut = True
+                    break
+        finally:
+            try:
+                await stream.close()
+            except Exception:  # noqa: BLE001
+                pass
+        text = "".join(content)
+        rtext = "".join(reasoning)
+        if cut:
+            finish = "length"
+            calls = {}
+        if not usage:
+            usage = {"prompt_tokens": _est_tokens(messages) + _est_tokens(tools),
+                     "completion_tokens": int((len(text) + len(rtext) + sum(len(c["args"]) for c in calls.values())) / 3.5)}
+        if finish is None and not calls and not text:
+            raise RuntimeError("stream ended without a finish reason")
+        tool_calls = [
+            SimpleNamespace(id=c["id"] or f"call_{i}_{int(time.time() * 1000)}", function=SimpleNamespace(name=c["name"], arguments=c["args"] or "{}"))
+            for i, c in sorted(calls.items())
+            if c["name"]
+        ]
+        msg = SimpleNamespace(content=text or None, reasoning_content=rtext or None, tool_calls=tool_calls or None, model_extra={})
+        return msg, usage, finish
